@@ -107,6 +107,6 @@ body = f"""<main><header><p class="key">Weltschmerz build nine</p>
 page = f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The job board, counted</title><meta name="description" content="{total:,} job listings, {M["with closing date"]} closing dates, {F["read and vetted"]} adverts read, {F["interview invite"]} interview. Counted in marks."><style>{CSS}</style></head><body>{body}</body></html>'
 size = len(page.encode()) + 12
 page = page.replace("PAGE_WEIGHT", f"{size/1024:.1f} KB")
-(ROOT / "docs").mkdir(exist_ok=True)
-(ROOT / "docs" / "index.html").write_text(page, encoding="utf-8")
+(ROOT.parent / "docs").mkdir(exist_ok=True)
+(ROOT.parent / "docs" / "index.html").write_text(page, encoding="utf-8")
 print("docs/index.html", size, "bytes")
