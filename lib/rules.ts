@@ -1,5 +1,4 @@
 // Which jobs are worth someone's morning. Plain rules, no AI: the same answer every day, and anyone can read why.
-// Ported from rahullath/jobby tools/rank_jobs.py and jerlynfrancis/worky jobtool/suspicious.py.
 // Spotted a new scam? Add it to SCAM_COMPANIES or SCAM_PHRASES and open a pull request.
 import type { Profile } from "./profile.ts";
 
