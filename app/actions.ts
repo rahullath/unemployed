@@ -4,9 +4,10 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { COOKIE, isValidSession } from "@/lib/auth";
 import { sql, setSetting, getSetting, getProfile } from "@/lib/db";
-import { parseProfile, mergeAdditions, EMPTY_PROFILE, type Profile } from "@/lib/profile";
-import { parseEnvelope, matchJob } from "@/lib/envelope";
-import { runDaily } from "@/lib/daily";
+import { parseProfile } from "@/lib/profile";
+import { parseEnvelope, toRaw } from "@/lib/envelope";
+import { applyEnvelope, type ApplyResult } from "@/lib/apply";
+import { runDaily, storeJobs } from "@/lib/daily";
 import { sendMorningEmail } from "@/lib/email";
 import { splitAnswer } from "@/lib/md";
 
@@ -123,81 +124,44 @@ export async function sendTestEmail() {
   redirect("/settings");
 }
 
-export type ApplyResult = { ok: boolean; lines: string[]; problems: string[] };
+export type { ApplyResult } from "@/lib/apply";
 
-/** One paste from the chatbot: statuses from Gmail, CVs and letters for several jobs, profile changes, new stories. */
+/** One paste from the chatbot: statuses from Gmail, CVs and letters, jobs from alert emails, profile changes. */
 export async function applyFromChatbot(_: unknown, form: FormData): Promise<ApplyResult> {
   await guard();
-  const e = parseEnvelope(String(form.get("answer") || ""));
-  const lines: string[] = [];
-  const tracked = (await sql`select id, company, title, status from jobs where excluded is null or status <> 'new'`) as unknown as
-    { id: string; company: string; title: string; status: string }[];
-
-  let updated = 0, added = 0;
-  const unmatched: string[] = [];
-  for (const u of e.applications) {
-    const j = matchJob(u, tracked);
-    const date = u.date || new Date().toISOString().slice(0, 10);
-    const note = u.note ? `${date} ${u.status}: ${u.note}` : "";
-    if (j) {
-      await sql`update jobs set status = ${u.status}, updated_at = now(),
-                applied_on = coalesce(applied_on, ${u.status === "applied" ? date : null}::date, ${date}::date),
-                notes = case when ${note} = '' then notes else ${note} || E'\n' || notes end
-                where id = ${j.id}`;
-      updated++;
-    } else if (u.company && u.title) {
-      // Applied somewhere the site never saw (an email, an agency): track it anyway.
-      const id = "self:" + (u.company + "|" + u.title).toLowerCase().replace(/[^a-z0-9|]+/g, "-").slice(0, 80);
-      await sql`insert into jobs (id, source, title, company, url, status, applied_on, notes, role)
-                values (${id}, 'self', ${u.title}, ${u.company}, '', ${u.status}, ${date}, ${note}, null)
-                on conflict do nothing`;
-      await sql`update jobs set status = ${u.status}, updated_at = now() where id = ${id}`;
-      added++;
-    } else unmatched.push(`${u.company || "?"} / ${u.title || "?"}`);
-  }
-  if (updated) lines.push(`${updated} application${updated === 1 ? "" : "s"} updated`);
-  if (added) lines.push(`${added} application${added === 1 ? "" : "s"} added from your email`);
-  if (unmatched.length) e.problems.push(`Couldn't place: ${unmatched.join(", ")}`);
-
-  let docs = 0;
-  for (const d of e.jobs) {
-    const res = await sql`update jobs set cv_md = ${d.cv}, letter_md = ${d.letter},
-               notes = case when ${d.answers} = '' then notes else ${d.answers} end,
-               status = case when status = 'new' then 'saved' else status end, updated_at = now()
-               where id = ${d.id} returning id`;
-    if (res.length) docs++;
-    else e.problems.push(`No job with id ${d.id}, so its CV wasn't saved. Check the id in the brief.`);
-  }
-  if (docs) lines.push(`${docs} CV${docs === 1 ? "" : "s"} and letter${docs === 1 ? "" : "s"} ready to apply with`);
-
-  const hasChanges = Object.keys(e.profile_changes).length || e.add_stories.length || e.add_familiar_with.length;
-  if (hasChanges) {
-    const cur = await getProfile();
-    const { profile } = parseProfile({ ...cur, ...e.profile_changes });
-    const merged = mergeAdditions(profile, e.add_stories, e.add_familiar_with);
-    await setSetting("profile", merged);
-    const what = [
-      Object.keys(e.profile_changes).length ? `changed ${Object.keys(e.profile_changes).join(", ").replace(/_/g, " ")}` : "",
-      plural(merged.stories.length - cur.stories.length, "new story", "new stories"),
-      plural(merged.familiar_with.length - cur.familiar_with.length, "new tool", "new tools"),
-    ].filter(Boolean);
-    if (what.length) lines.push(`Profile: ${what.join(", ")}`);
-  }
-  if (e.gmail_checked_until) await setSetting("gmail_checked_until", e.gmail_checked_until);
-  if (e.review_done) {
-    await setSetting("last_review", new Date().toISOString().slice(0, 10));
-    lines.push("Review saved");
-  }
+  const r = await applyEnvelope(parseEnvelope(String(form.get("answer") || "")));
   revalidatePath("/", "layout");
-  return { ok: lines.length > 0, lines, problems: e.problems };
+  return r;
+}
+
+/** A job the person found themselves (an alert email, a friend, a company site). */
+export async function addJob(_: unknown, form: FormData): Promise<ApplyResult> {
+  await guard();
+  const raw = toRaw(Object.fromEntries(form.entries()) as Record<string, unknown>);
+  if (!raw) return { ok: false, lines: [], problems: ["Add at least the job title and the employer."] };
+  const r = await storeJobs([raw], await getProfile());
+  revalidatePath("/", "layout");
+  if (r.new === 0) return { ok: false, lines: [], problems: ["That job is already on your list."] };
+  return r.kept
+    ? { ok: true, lines: ["Added to today's jobs"], problems: [] }
+    : { ok: true, lines: ["Saved, but it's filtered out: " + r.dropped[0]], problems: [] };
+}
+
+export async function markAlert(id: string, done: boolean) {
+  await guard();
+  const cur = await getSetting<string[]>("alerts_done", []);
+  await setSetting("alerts_done", done ? [...new Set([...cur, id])] : cur.filter((x) => x !== id));
+  revalidatePath("/alerts");
+}
+
+export async function newAgentKey() {
+  await guard();
+  await setSetting("agent_token", "");
+  redirect("/connect");
 }
 
 export async function newBriefLink() {
   await guard();
   await setSetting("brief_token", "");
   redirect("/settings");
-}
-
-function plural(n: number, one: string, many: string) {
-  return n > 0 ? `${n} ${n === 1 ? one : many}` : "";
 }

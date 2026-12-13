@@ -1,4 +1,4 @@
-"""Build docs/index.html from summaries/*.csv. Plain HTML and CSS, no JavaScript, no external requests.
+"""Build docs/story/index.html from summaries/*.csv. Plain HTML and CSS, no JavaScript, no external requests.
 
 Design: the Weltschmerz design system (tokens, UnitChart rules). One mark = UNIT listings. A part mark is
 clipped, never shrunk. Run parse_tracker.py first."""
@@ -107,6 +107,6 @@ body = f"""<main><header><p class="key">Weltschmerz build nine</p>
 page = f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The job board, counted</title><meta name="description" content="{total:,} job listings, {M["with closing date"]} closing dates, {F["read and vetted"]} adverts read, {F["interview invite"]} interview. Counted in marks."><style>{CSS}</style></head><body>{body}</body></html>'
 size = len(page.encode()) + 12
 page = page.replace("PAGE_WEIGHT", f"{size/1024:.1f} KB")
-(ROOT.parent / "docs").mkdir(exist_ok=True)
-(ROOT.parent / "docs" / "index.html").write_text(page, encoding="utf-8")
-print("docs/index.html", size, "bytes")
+(ROOT.parent / "docs" / "story").mkdir(parents=True, exist_ok=True)
+(ROOT.parent / "docs" / "story" / "index.html").write_text(page, encoding="utf-8")
+print("docs/story/index.html", size, "bytes")

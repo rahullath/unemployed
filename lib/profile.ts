@@ -108,7 +108,7 @@ export function parseProfile(input: unknown): { profile: Profile; warnings: stri
   if (!profile.home_postcode) warnings.push("No home postcode: distances can't be worked out, so only remote jobs are sure to fit.");
   if (!profile.target_roles.length) warnings.push("No target roles: the search doesn't know what to look for.");
   if (!profile.cv_markdown) warnings.push("No CV text: prompt packs will be thin.");
-  if (profile.stories.length < 5) warnings.push(`Only ${profile.stories.length} stories saved. Ask your chatbot to "dig": more stories make much stronger CVs.`);
+  if (profile.stories.length < 5) warnings.push(`Only ${profile.stories.length} stories saved. Ask your AI to "dig": more stories make much stronger CVs.`);
   return { profile, warnings };
 }
 

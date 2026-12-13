@@ -1,51 +1,197 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The job board, counted</title><meta name="description" content="1,908 job listings, 35 closing dates, 185 adverts read, 1 interview. Counted in marks."><style>
-:root{--paper:#f4f0e6;--raised:#fffdf8;--sunken:#e8e2d4;--ink:#141210;--muted:#55504a;--faint:#78726a;--rule:#d3cbb9;--bold:#272320;--focus:#0b4fc4;--spine-research:#2d6630;--spine-fragility:#bf2a14;--on-ink:#fffdf8}
-@media (prefers-color-scheme:dark){:root{--paper:#1a1613;--raised:#241f1a;--sunken:#110e0b;--ink:#f5f0e6;--muted:#b0a899;--faint:#908878;--rule:#3b342c;--bold:#cfc8b8;--focus:#8fb8ff;--spine-research:#8bd46a;--spine-fragility:#ff8065;--on-ink:#1a1613}}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/25px "Hanken Grotesk",system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:0 24px 96px}section{margin-top:64px}
-h1,h2{font-family:Archivo,"Helvetica Neue",Helvetica,sans-serif;font-weight:700;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(32px,6vw,48px);line-height:1.04;margin-top:16px}h2{font-size:30px;line-height:33px;border-top:2px solid var(--bold);padding-top:16px}
-.key,.readout,td,th,.fig{font-family:"Spline Sans Mono",ui-monospace,SFMono-Regular,monospace}
-.key{font-size:12px;line-height:14px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.lede{font-size:19px;line-height:28px;max-width:66ch}.cap{font-size:13px;line-height:18px;font-weight:500;color:var(--muted);max-width:70ch}
-header{padding-top:24px}a{color:var(--ink)}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:32px}
-.strip div{background:var(--sunken);padding:16px}.fig{display:block;font-size:30px;line-height:32px;font-weight:600}
-.chart{margin-top:24px}.row{display:grid;grid-template-columns:128px 1fr;gap:4px 8px;padding:5px 0;border-top:1px solid var(--rule)}
-.lab{font-weight:600}.run{display:flex;flex-wrap:wrap;gap:3px 11px;align-items:center;min-height:22px}.g{display:inline-flex;gap:3px}
-.readout{grid-column:2;font-size:13px;line-height:18px;color:var(--muted)}
-.m{display:inline-block;width:15px;height:15px;background:var(--spine-research)}.p{background:none;outline:1px solid var(--faint);outline-offset:-1px;position:relative}
-.p b{position:absolute;left:0;top:0;bottom:0;background:var(--spine-research)}
-@media(min-width:720px){.m{width:22px;height:22px}.row{grid-template-columns:128px 1fr auto}.readout{grid-column:auto;align-self:center;text-align:right;min-width:12ch}}
-details{margin-top:12px}summary{cursor:pointer;font-size:14px}summary:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
-table{border-collapse:collapse;margin-top:8px;font-size:13px;width:100%}th,td{text-align:left;padding:6px 12px 6px 0;border-top:1px solid var(--rule)}th{background:var(--sunken);padding-left:8px}
-.note{margin-top:32px;padding:16px;background:var(--raised);border:1px solid var(--rule);border-left:5px solid var(--spine-fragility);border-radius:4px}.note ul{margin:8px 0 0;padding-left:20px}
-footer{margin-top:64px;border-top:2px solid var(--bold);padding-top:16px}
-</style></head><body><main><header><p class="key">Weltschmerz build nine</p>
-<h1>A job board promises to tell you what is open and whether you fit. Over five weeks it handed this search 1,908 listings.</h1>
-<p class="lede">It showed a closing date for 35 of them, an advert we could actually read for 185, and led to 1 interview.</p>
-<div class="strip">
-<div><span class="fig">1,908</span><span class="key">listings found</span></div>
-<div><span class="fig">35</span><span class="key">with a closing date</span></div>
-<div><span class="fig">185</span><span class="key">adverts read and vetted</span></div>
-<div><span class="fig">1</span><span class="key">interview</span></div></div>
-<p class="cap">Source: one job search tracker, 22 September to 27 October 2026. Counted by parse_tracker.py in this repository. The whole board is 38 marks and a part mark of 8 listings.</p></header>
-<section><h2>What the board says and what we could read</h2>
-<p class="lede">Listings by source. Reed and Adzuna supply most of them and publish a posting date; almost none of any source gives a closing date.</p>
-<div class="chart" role="group" aria-label="Listings by source"><div class="row"><span class="lab">reed</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m p"><b style="width:94.0%"></b></i></span></span><span class="readout">797 listed, 14 with a closing date</span></div><div class="row"><span class="lab">adzuna</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m p"><b style="width:28.0%"></b></i></span></span><span class="readout">414 listed, 0 with a closing date</span></div><div class="row"><span class="lab">linkedin</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i></span></span><span class="readout">300 listed, 1 with a closing date</span></div><div class="row"><span class="lab">indeed</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m p"><b style="width:8.0%"></b></i></span></span><span class="readout">154 listed, 2 with a closing date</span></div><div class="row"><span class="lab">nhs</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m p"><b style="width:80.0%"></b></i></span></span><span class="readout">90 listed, 4 with a closing date</span></div><div class="row"><span class="lab">portals</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m p"><b style="width:30.0%"></b></i></span></span><span class="readout">65 listed, 1 with a closing date</span></div><div class="row"><span class="lab">charityjob</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m p"><b style="width:30.0%"></b></i></span></span><span class="readout">65 listed, 1 with a closing date</span></div><div class="row"><span class="lab">civil service</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:34.0%"></b></i></span></span><span class="readout">17 listed, 8 with a closing date</span></div><div class="row"><span class="lab">wmjobs</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:12.0%"></b></i></span></span><span class="readout">6 listed, 4 with a closing date</span></div><p class="key">Each mark = 50 listings. A part mark is clipped, not shrunk.</p></div><details><summary>Exact counts</summary><table><thead><tr><th>source</th><th>readable by routine</th><th>listings</th><th>read</th><th>closing date</th><th>posting date</th><th>pay figure</th></tr></thead><tbody><tr><td>reed</td><td>yes</td><td>797</td><td>54</td><td>14</td><td>797</td><td>687</td></tr><tr><td>adzuna</td><td>yes</td><td>414</td><td>0</td><td>0</td><td>0</td><td>404</td></tr><tr><td>linkedin</td><td>no</td><td>300</td><td>77</td><td>1</td><td>19</td><td>4</td></tr><tr><td>indeed</td><td>yes</td><td>154</td><td>24</td><td>2</td><td>27</td><td>2</td></tr><tr><td>nhs</td><td>yes</td><td>90</td><td>6</td><td>4</td><td>2</td><td>67</td></tr><tr><td>portals</td><td>no</td><td>65</td><td>7</td><td>1</td><td>8</td><td>3</td></tr><tr><td>charityjob</td><td>yes</td><td>65</td><td>7</td><td>1</td><td>22</td><td>33</td></tr><tr><td>civil service</td><td>no</td><td>17</td><td>6</td><td>8</td><td>6</td><td>10</td></tr><tr><td>wmjobs</td><td>no</td><td>6</td><td>4</td><td>4</td><td>1</td><td>4</td></tr></tbody></table></details>
-<p class="cap">Method: source names in the tracker are merged (for example jobspy(linkedin) and linkedin). A closing date counts when the tracker notes contain one; 882 listings carry a posting date and 1,214 a pay figure.</p></section>
-<section><h2>The funnel</h2>
-<p class="lede">Of 1,908 listings, 1,609 were never opened. 88 became applications.</p>
-<div class="chart" role="group" aria-label="Funnel from found to interview"><div class="row"><span class="lab">found</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m f"></i></span><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m p"><b style="width:16.0%"></b></i></span></span><span class="readout">1908</span></div><div class="row"><span class="lab">read and vetted</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m f"></i><i class="m f"></i><i class="m p"><b style="width:70.0%"></b></i></span></span><span class="readout">185</span></div><div class="row"><span class="lab">passed vetting</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m f"></i><i class="m p"><b style="width:66.0%"></b></i></span></span><span class="readout">133</span></div><div class="row"><span class="lab">applied</span><span class="run" aria-hidden="true"><span class="g"><i class="m f"></i><i class="m p"><b style="width:76.0%"></b></i></span></span><span class="readout">88</span></div><div class="row"><span class="lab">interview invite</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:2.0%"></b></i></span></span><span class="readout">1</span></div><p class="key">Each mark = 50 listings. A part mark is clipped, not shrunk.</p></div><details><summary>Exact counts</summary><table><thead><tr><th>stage</th><th>count</th></tr></thead><tbody><tr><td>found</td><td>1908</td></tr><tr><td>read and vetted</td><td>185</td></tr><tr><td>passed vetting</td><td>133</td></tr><tr><td>applied</td><td>88</td></tr><tr><td>interview invite</td><td>1</td></tr></tbody></table></details>
-<p class="cap">Method: applied counts statuses applied (56), rejected (31) and interview invite (1). Read and vetted counts listings with a VET or VET-FAIL line in the notes.</p></section>
-<section><h2>Why adverts fail</h2>
-<p class="lede">52 adverts failed vetting. The advert had already closed in 18 of them.</p>
-<div class="chart" role="group" aria-label="Reasons an advert failed vetting"><div class="row"><span class="lab">closed</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:36.0%"></b></i></span></span><span class="readout">18</span></div><div class="row"><span class="lab">too many applicants</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:32.0%"></b></i></span></span><span class="readout">16</span></div><div class="row"><span class="lab">3+ or 5+ years asked</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:12.0%"></b></i></span></span><span class="readout">6</span></div><div class="row"><span class="lab">security clearance</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:12.0%"></b></i></span></span><span class="readout">6</span></div><div class="row"><span class="lab">other</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:8.0%"></b></i></span></span><span class="readout">4</span></div><div class="row"><span class="lab">driving licence</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:4.0%"></b></i></span></span><span class="readout">2</span></div><p class="key">Each mark = 50 listings. A part mark is clipped, not shrunk.</p></div><details><summary>Exact counts</summary><table><thead><tr><th>reason</th><th>count</th></tr></thead><tbody><tr><td>closed</td><td>18</td></tr><tr><td>too many applicants</td><td>16</td></tr><tr><td>3+ or 5+ years asked</td><td>6</td></tr><tr><td>security clearance</td><td>6</td></tr><tr><td>other</td><td>4</td></tr><tr><td>driving licence</td><td>2</td></tr></tbody></table></details>
-<p class="lede">Tools the adverts ask for that the CV does not carry, from the gaps recorded while vetting.</p>
-<div class="chart" role="group" aria-label="Tools adverts asked for, recorded as gaps"><div class="row"><span class="lab">Azure</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:36.0%"></b></i></span></span><span class="readout">18</span></div><div class="row"><span class="lab">SAP</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:20.0%"></b></i></span></span><span class="readout">10</span></div><div class="row"><span class="lab">Oracle</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:12.0%"></b></i></span></span><span class="readout">6</span></div><div class="row"><span class="lab">Databricks</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:8.0%"></b></i></span></span><span class="readout">4</span></div><div class="row"><span class="lab">DAX</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:8.0%"></b></i></span></span><span class="readout">4</span></div><div class="row"><span class="lab">Sage</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:4.0%"></b></i></span></span><span class="readout">2</span></div><div class="row"><span class="lab">Workday</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:2.0%"></b></i></span></span><span class="readout">1</span></div><div class="row"><span class="lab">SystmOne</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:2.0%"></b></i></span></span><span class="readout">1</span></div><div class="row"><span class="lab">Snowflake</span><span class="run" aria-hidden="true"><span class="g"><i class="m p"><b style="width:2.0%"></b></i></span></span><span class="readout">1</span></div><p class="key">Each mark = 50 listings. A part mark is clipped, not shrunk.</p></div><details><summary>Exact counts</summary><table><thead><tr><th>tool</th><th>count</th></tr></thead><tbody><tr><td>Azure</td><td>18</td></tr><tr><td>SAP</td><td>10</td></tr><tr><td>Oracle</td><td>6</td></tr><tr><td>Databricks</td><td>4</td></tr><tr><td>DAX</td><td>4</td></tr><tr><td>Sage</td><td>2</td></tr><tr><td>Workday</td><td>1</td></tr><tr><td>SystmOne</td><td>1</td></tr><tr><td>Snowflake</td><td>1</td></tr></tbody></table></details>
-<p class="cap">Method: reasons are grouped from the VET-FAIL text. "3+ or 5+ years asked" joins two wordings. Gaps are the tools named after "gaps:" in vetting notes.</p></section>
-<aside class="note"><span class="key">Limit to respect</span><ul>
-<li>One candidate, one region, five weeks. This is not a market study.</li>
-<li>A missing closing date means we could not read one, not that the board had none.</li>
-<li>Aggregates only. No company names, no links, no notes are published.</li></ul></aside>
-<footer><p class="cap">Code: MIT. Figures and text: CC BY 4.0. Page weight: 16.2 KB. No scripts, no external requests. Built with the <a href="https://weltschmerz-labs.vercel.app">Weltschmerz</a> design system. Fonts fall back to system faces.</p></footer></main></body></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unemployed: tailored job applications with your own AI (free, open source)</title>
+<meta name="description" content="A free, open-source job search you run yourself. Fresh jobs every morning, scams and stale adverts removed, ranked by your chances, and a tailored CV and cover letter for every job, written by the AI you already use: Claude, ChatGPT or Gemini.">
+<link rel="canonical" href="https://rahullath.github.io/unemployed/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tailored job applications with your own AI. Free and open source.">
+<meta property="og:description" content="A few strong applications every morning instead of hundreds of spam ones. Fresh jobs, ranked by your chances, a CV and letter for each.">
+<meta property="og:url" content="https://rahullath.github.io/unemployed/">
+<meta property="og:image" content="https://rahullath.github.io/unemployed/img/today.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400..600,50&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"unemployed","applicationCategory":"BusinessApplication",
+ "operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
+ "description":"Free, open-source, self-hosted job search: fresh jobs every morning, ranked by your chances, with a tailored CV and cover letter for each written by your own AI.",
+ "url":"https://rahullath.github.io/unemployed/","codeRepository":"https://github.com/rahullath/unemployed","license":"https://opensource.org/licenses/MIT"}
+</script>
+<style>
+:root{--paper:#fbf8f3;--ink:#1d1b24;--muted:#6e6a76;--line:#ece6dc;--accent:#e4572e;--soft:#fdeee6;--mint:#e3f5ec;--mint-ink:#1f7a4d;--sun:#fff4cf;--sky:#e9f0ff;--sky-ink:#2f55c7}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 Figtree,ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);
+ background-image:radial-gradient(1200px 520px at 85% -160px,#ffe7d6 0,transparent 60%),radial-gradient(900px 420px at -10% -160px,#e8eefc 0,transparent 60%);background-repeat:no-repeat;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;gap:18px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font:500 20px Fraunces,Georgia,serif;text-decoration:none;margin-right:auto}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+nav a.l{color:var(--muted);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--ink)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,6.4vw,68px);max-width:14ch}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:22px}
+.lead{font-size:20px;color:var(--muted);max-width:40em;margin:20px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.a{background:var(--accent);color:#fff;box-shadow:0 6px 18px -6px rgba(228,87,46,.55)}
+.btn.g{background:#fff;border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:40px 0 70px}
+.phone{border-radius:38px;border:10px solid #1d1b24;overflow:hidden;box-shadow:0 30px 60px -30px rgba(29,27,36,.45);max-width:330px;margin-left:auto}
+.phone img{display:block;width:100%}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+section{padding:70px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:30px}
+.card{background:#fff;border:1px solid rgba(236,230,220,.8);border-radius:20px;padding:22px;box-shadow:0 1px 2px rgba(29,27,36,.04),0 8px 24px -12px rgba(29,27,36,.08)}
+.card p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.shot{border-radius:20px;border:1px solid var(--line);overflow:hidden;box-shadow:0 20px 50px -30px rgba(29,27,36,.35);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:34px}
+.split p{color:var(--muted)}
+ol.steps{list-style:none;padding:0;margin:30px 0 0;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+ol.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+ol.steps b{display:block}
+ol.steps span{color:var(--muted);font-size:15.5px}
+table{width:100%;border-collapse:collapse;margin-top:26px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);font-size:15.5px}
+td,th{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.y{color:var(--mint-ink);font-weight:600}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--muted);margin:10px 0 0}
+footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
+@media (max-width:820px){.hero,.split{grid-template-columns:1fr}.phone{margin:0 auto}nav a.l.h{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="./"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span>unemployed</a>
+  <a class="l h" href="#how">How it works</a>
+  <a class="l h" href="#setup">Set up</a>
+  <a class="l" href="https://github.com/rahullath/unemployed">GitHub ★</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">Free · open source · yours alone</p>
+    <h1>Apply to the <em>right</em> five jobs today.</h1>
+    <p class="lead">Not hundreds of spam applications. Every morning your own job search site finds fresh jobs, drops the scams and stale adverts, and ranks the rest by your chances. Then the AI you already use writes a CV and cover letter for each one, in your voice. Twenty minutes, done.</p>
+    <div class="row">
+      <a class="btn a" href="#setup">Set up yours, free</a>
+      <a class="btn g" href="https://github.com/rahullath/unemployed">Star it on GitHub</a>
+    </div>
+  </div>
+  <div class="phone"><img src="img/phone.jpg" alt="The site on a phone: a morning greeting, today's session and bottom tabs"></div>
+</header>
+
+<section id="how">
+  <p class="eyebrow">Not another auto-apply bot</p>
+  <h2>Built to get replies, not to send volume.</h2>
+  <div class="grid">
+    <div class="card"><span class="tag" style="background:var(--soft);color:var(--accent)">Tailored</span><h3>A CV for every advert</h3><p>Rewritten in that advert's words, from everything you've done: part-time jobs, uni projects, volunteering. Never one generic CV sent everywhere.</p></div>
+    <div class="card"><span class="tag" style="background:var(--mint);color:var(--mint-ink)">Ranked</span><h3>Best chances first</h3><p>A 0-100 score with reasons: title match, skills asked for, distance, freshness, pay, and whether the employer posted it directly.</p></div>
+    <div class="card"><span class="tag" style="background:var(--sun);color:#8a5a00">Fresh</span><h3>No stale or closed jobs</h3><p>A three-week-old advert already has hundreds of applicants. Those go, along with anything closed. Jobs from the last two days rank highest.</p></div>
+    <div class="card"><span class="tag" style="background:var(--sky);color:var(--sky-ink)">Asks</span><h3>Asks before assuming</h3><p>If an advert wants a skill your profile doesn't mention, your AI asks whether you've used it, even a little, and remembers your answer.</p></div>
+    <div class="card"><span class="tag" style="background:var(--soft);color:var(--accent)">Focused</span><h3>No time wasted</h3><p>Strict session rules for the AI: no chit-chat, one next step at a time. Every 10 applications it reviews what gets replies and adjusts.</p></div>
+    <div class="card"><span class="tag" style="background:var(--mint);color:var(--mint-ink)">Safe</span><h3>Scams filtered out</h3><p>Pay-to-start "guaranteed job" courses, training schemes posing as jobs, gig platforms and talent pools are removed, each with its reason.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">A day with it</p>
+  <h2>Open it, talk to your AI, apply, done.</h2>
+  <div class="split">
+    <div class="shot"><img src="img/today.jpg" alt="Today page with the session card, a job ready to apply and today's jobs" loading="lazy"></div>
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li><div><b>6am: the search runs</b><span>Fresh jobs near you, under every title employers use for the job you want.</span></div></li>
+        <li><div><b>Your AI checks your email</b><span>Replies from employers update your applications. Job-alert emails add more jobs.</span></div></li>
+        <li><div><b>Pick three to five</b><span>It recommends the best and freshest. You reply with numbers.</span></div></li>
+        <li><div><b>Every application, written</b><span>CV, cover letter and form answers per job, saved to your site.</span></div></li>
+        <li><div><b>Apply and tap “I applied”</b><span>Download the CV as PDF, copy the letter, send. That's today done.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Your AI, your choice</p>
+  <h2>Works with what you already use.</h2>
+  <table>
+    <tr><th>AI</th><th>Reads your Gmail</th><th>Works on your site directly</th></tr>
+    <tr><td><b>Claude</b></td><td class="y">Free plan</td><td class="y">Free plan (one custom connector)</td></tr>
+    <tr><td><b>Gemini</b></td><td class="y">Free plan</td><td>Copy and paste the daily brief</td></tr>
+    <tr><td><b>ChatGPT</b></td><td>Paid plans</td><td>Paid plans (Developer mode), or copy and paste</td></tr>
+    <tr><td><b>Claude Code, Codex, Gemini CLI</b></td><td>Varies</td><td class="y">Yes, and can fix the code too</td></tr>
+  </table>
+  <div class="split">
+    <div><h3>Connected, it just runs.</h3><p>Paste one private address into your AI's settings. From then on you say “Start my job session” and it reads your brief, writes the applications and saves them to your site. No AI plan? Copy and paste works for everything.</p></div>
+    <div class="shot"><img src="img/connect.jpg" alt="Connect your AI page with a private address and instructions per AI" loading="lazy"></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Honest about what breaks</p>
+  <h2>When job sites block the bots, you still get jobs.</h2>
+  <div class="split">
+    <div class="shot"><img src="img/health.jpg" alt="Search health: NHS Jobs and Adzuna working, LinkedIn failed, with what to do" loading="lazy"></div>
+    <div><p>Job sites block automated searches from time to time. Instead of hiding it, your Today page shows the health of every board, and what to do about it.</p><p>The Job alerts page picks the boards to get email alerts from, for your nation and the jobs you want: NHS Jobs, NHS Scotland, Civil Service Jobs, councils, universities, schools, charities, LinkedIn and Indeed. Your AI reads them each session and adds the jobs.</p></div>
+  </div>
+</section>
+
+<section id="setup">
+  <p class="eyebrow">Set up · about 40 minutes, once · free</p>
+  <h2>Your AI walks you through it.</h2>
+  <p class="lead" style="margin-bottom:0">No coding. Download the setup guide, give it to Claude, Gemini or ChatGPT, and say “let's start”. It explains each click. Here's what you'll do.</p>
+  <div class="row" style="margin-top:22px">
+    <a class="btn a" href="https://raw.githubusercontent.com/rahullath/unemployed/main/SETUP_WITH_YOUR_CHATBOT.md" download>Download the setup guide</a>
+    <a class="btn g" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frahullath%2Funemployed&project-name=job-search&repository-name=job-search&env=APP_PASSWORD,CRON_SECRET&envDescription=APP_PASSWORD%20is%20the%20password%20for%20your%20site.%20CRON_SECRET%20is%20any%20long%20random%20text.&envLink=https%3A%2F%2Fgithub.com%2Frahullath%2Funemployed%2Fblob%2Fmain%2FSETUP_WITH_YOUR_CHATBOT.md">Or jump straight to Deploy</a>
+  </div>
+  <ol class="steps">
+    <li><div><b>Make a free GitHub account</b><span>github.com/signup. That's where your copy of the code lives, private to you.</span></div></li>
+    <li><div><b>Press Deploy</b><span>Sign in to Vercel with GitHub, choose a password for your site, and your AI makes the second value for you. Two minutes later your site is live.</span></div></li>
+    <li><div><b>Add the free database</b><span>In Vercel: Storage → Connect Database → Supabase → Redeploy. Your data lives here, and only you can reach it.</span></div></li>
+    <li><div><b>Build your profile with your AI</b><span>It reads your CV and digs out everything else you've done, then gives you one block to paste into your site.</span></div></li>
+    <li><div><b>Connect your AI and Gmail</b><span>Your site's Connect page has the steps for each AI. Gemini users skip this and copy and paste.</span></div></li>
+    <li><div><b>Set up three job alerts</b><span>The Job alerts page says which boards, and how. About 5 minutes each.</span></div></li>
+    <li><div><b>Put it on your home screen</b><span>iPhone: Safari → Share → Add to Home Screen. Android: Chrome → ⋮ → Install app.</span></div></li>
+  </ol>
+  <div class="split">
+    <div><h3>Not sure it's all working?</h3><p>The Setup check page tests every part of your site: database, morning search, profile, AI connection and alerts. Anything off says exactly what to click.</p></div>
+    <div class="shot"><img src="img/setup.jpg" alt="Setup check page listing each part with a green tick or what to fix" loading="lazy"></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Questions</p>
+  <h2>Fair questions.</h2>
+  <details><summary>Is it really free?</summary><p>Yes. GitHub, Vercel's Hobby plan, Supabase's free plan and Adzuna's API all cover one person. The writing happens in your own AI, on whatever plan you already have.</p></details>
+  <details><summary>Who can see my CV and applications?</summary><p>Only you. Each person runs their own copy with their own database. The project's authors never see anything. Your AI sees what you give it, as it would anyway.</p></details>
+  <details><summary>Will it make things up on my CV?</summary><p>No. It sells hard: everything you've done, in the advert's words, with tools you know a little listed as “Also familiar with”. But employers, job titles, dates and qualifications are never changed, because reference checks confirm exactly those.</p></details>
+  <details><summary>Does it apply for me?</summary><p>No, on purpose. You send each application yourself, about two minutes each, with everything ready. Auto-applying is how CVs end up ignored.</p></details>
+  <details><summary>Which countries?</summary><p>The UK for now: NHS Jobs, LinkedIn, Adzuna, Reed, and alert boards across England, Scotland, Wales and Northern Ireland. Adding a country is a few small pieces of code; <a href="https://github.com/rahullath/unemployed/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> explains how.</p></details>
+  <details><summary>What if something breaks?</summary><p>The Setup check page says what's wrong. If a job board changes, ask a coding AI to read <code>AGENTS.md</code> in your copy and fix it, or rely on job alerts. You can also open an issue on GitHub.</p></details>
+</section>
+
+<footer>
+  <p><b style="color:var(--ink)">unemployed</b> is MIT-licensed and made in the open. <a href="https://github.com/rahullath/unemployed">Code on GitHub</a> · <a href="https://github.com/rahullath/unemployed/blob/main/CONTRIBUTING.md">Add your country</a> · <a href="story/">Why it exists: one job search, counted</a></p>
+  <p>Screenshots show a made-up person and made-up jobs.</p>
+</footer>
+</div>
+</body>
+</html>

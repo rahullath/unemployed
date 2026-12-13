@@ -2,6 +2,7 @@
 // trailing commas and chatter before or after, because people paste whatever the chatbot printed.
 import { splitAnswer } from "./md.ts";
 import { parseStories, type Story } from "./profile.ts";
+import type { Raw } from "./sources.ts";
 
 export type AppUpdate = { id?: string; company: string; title: string; status: string; date?: string; note?: string };
 export type Envelope = {
@@ -12,8 +13,31 @@ export type Envelope = {
   gmail_checked_until: string | null;
   review_done: boolean;
   jobs: { id: string; cv: string; letter: string; answers: string }[];
+  add_jobs: Raw[];
   problems: string[];
 };
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9|]+/g, "-").replace(/^-|-$/g, "").slice(0, 90);
+
+/** A job the assistant found in a job-alert email (or the person found), in the same shape the boards return. */
+export function toRaw(a: Record<string, unknown>): Raw | null {
+  const s = (k: string) => String(a?.[k] ?? "").trim();
+  const title = s("title"), company = s("company");
+  if (!title || !company) return null;
+  const location = s("location");
+  const closes = /^\d{4}-\d{2}-\d{2}$/.test(s("closes")) ? s("closes") : null;
+  return {
+    id: "alert:" + slug(`${company}|${title}|${location}`),
+    source: "alert",
+    title, company, location,
+    url: /^https?:\/\//.test(s("url")) ? s("url") : "",
+    salary_text: s("salary"),
+    posted: new Date().toISOString().slice(0, 10),
+    closes,
+    description: (s("description") + (s("from") ? `\n(found in: ${s("from")})` : "")).slice(0, 6000),
+    remote: /\b(remote|home[- ]?based|work from home)\b/i.test(location),
+  } as Raw;
+}
 
 const MARK = /^[\s#*_>`]*={3,}\s*(UPDATES|JOB\s+(.+?))\s*={3,}[\s*_`]*$/i;
 // The chatbot's sign-off after the block ("Copy everything from === UPDATES === down...") isn't part of any document.
@@ -33,7 +57,7 @@ function looseJson(text: string): Record<string, unknown> {
 export function parseEnvelope(text: string): Envelope {
   const out: Envelope = {
     applications: [], profile_changes: {}, add_stories: [], add_familiar_with: [], gmail_checked_until: null,
-    review_done: false, jobs: [], problems: [],
+    review_done: false, jobs: [], add_jobs: [], problems: [],
   };
   const sections: { kind: "updates" | "job"; id: string; lines: string[] }[] = [];
   for (const line of (text || "").split("\n")) {
@@ -80,6 +104,10 @@ export function parseEnvelope(text: string): Envelope {
     if (Array.isArray(u.add_familiar_with)) out.add_familiar_with.push(...u.add_familiar_with.map(String).map((x: string) => x.trim()).filter(Boolean));
     if (/^\d{4}-\d{2}-\d{2}$/.test(String(u.gmail_checked_until || ""))) out.gmail_checked_until = String(u.gmail_checked_until);
     if (u.review_done === true) out.review_done = true;
+    for (const a of Array.isArray(u.add_jobs) ? u.add_jobs : []) {
+      const r = toRaw(a);
+      if (r) out.add_jobs.push(r);
+    }
   }
   return out;
 }

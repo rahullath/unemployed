@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Nav } from "@/components/Nav";
+import { Page } from "@/components/Page";
+import { Fit, StatusPill, SOURCE } from "@/components/JobCard";
 import { CopyButton, DownloadButton } from "@/components/CopyButton";
 import { sql, getSetting, getProfile } from "@/lib/db";
 import { EMPTY_PROFILE, type Profile } from "@/lib/profile";
@@ -18,20 +19,21 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const pack = jobPack(profile, job as never);
   const slug = `${job.company}-${job.title}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60);
   return (
-    <>
-      <Nav />
-      <main className="mx-auto max-w-3xl px-4 py-6">
-        <p className="text-sm text-muted"><Link href="/" className="hover:text-ink">← Today</Link></p>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight">{job.title}</h1>
-        <p className="text-muted">{job.company} · {shortPlace(job.location)}{job.salary_text && <> · {niceSalary(job.salary_text)}</>}</p>
-        <p className="mt-2 text-sm text-muted">{(job.reasons as string[]).join(" · ")}</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <a href={job.url} target="_blank" rel="noreferrer" className="btn-primary">Open advert</a>
-          <form action={setStatus.bind(null, id, "applied")}><button className="btn-ghost">{job.status === "applied" ? "Applied ✓" : "I applied"}</button></form>
+    <Page eyebrow={<Link href="/" className="hover:text-ink">← Today</Link>} title={job.title}
+      sub={<>{job.company} · {shortPlace(job.location)}{job.salary_text && <> · {niceSalary(job.salary_text)}</>}</>}>
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <Fit score={job.score} /> <StatusPill status={job.status} />
+          {(job.reasons as string[]).slice(0, 4).map((r) => <span key={r} className="chip">{r}</span>)}
+          <span className="chip">{SOURCE[job.source] || job.source}</span>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {job.url && <a href={job.url} target="_blank" rel="noreferrer" className="btn-primary">Open advert ↗</a>}
+          <form action={setStatus.bind(null, id, "applied")}><button className="btn-accent">{job.status === "applied" ? "Applied ✓" : "I applied"}</button></form>
         </div>
 
-        <section className="card mt-8 p-5">
-          <h2 className="font-semibold">1. Get your CV and letter from your chatbot</h2>
+        <p className="mt-10 text-sm text-muted">Your daily session writes these for you. Use this for a single job.</p>
+        <section className="card mt-3 p-5">
+          <h2 className="font-semibold">1 · Get a CV and letter from your AI</h2>
           <p className="mt-1 text-sm text-muted">
             Copy this and paste it into ChatGPT, Claude, Gemini or whatever you use. It has your CV, your voice and this job in it.
           </p>
@@ -46,14 +48,14 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         </section>
 
         <form action={saveWholeAnswer.bind(null, id)} className="card mt-4 space-y-3 p-5">
-          <h2 className="font-semibold">2. Paste back everything it wrote</h2>
+          <h2 className="font-semibold">2 · Paste back everything it wrote</h2>
           <p className="text-sm text-muted">One paste. It's split into CV, cover letter and form answers for you.</p>
           <textarea name="answer" rows={6} required className="field font-mono text-xs" placeholder="Paste the chatbot's whole answer here" />
           <button className="btn-primary">Split and save</button>
         </form>
 
         <form action={saveJobDocs.bind(null, id)} className="card mt-4 space-y-4 p-5">
-          <h2 className="font-semibold">3. Check, tweak, save as PDF</h2>
+          <h2 className="font-semibold">3 · Check, tweak, save as PDF</h2>
           <div>
             <label className="label" htmlFor="cv_md">CV</label>
             <textarea id="cv_md" name="cv_md" rows={10} defaultValue={job.cv_md} className="field font-mono text-xs" placeholder="Paste the CV part here" />
@@ -75,11 +77,10 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
 
         {job.description && (
           <section className="mt-8">
-            <h2 className="label">Advert</h2>
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted">{job.description}</p>
+            <h2 className="eyebrow">The advert</h2>
+            <p className="card mt-2 whitespace-pre-wrap p-5 text-sm leading-relaxed text-ink/80">{job.description}</p>
           </section>
         )}
-      </main>
-    </>
+    </Page>
   );
 }

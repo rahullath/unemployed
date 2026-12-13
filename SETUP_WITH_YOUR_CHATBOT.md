@@ -1,14 +1,15 @@
 # Setup guide: give this whole file to your chatbot
 
-> **You (the person):** upload or paste this file into the chatbot you'll use for your job search, then say "let's start". It walks you through everything, one step at a time. About 40 minutes, once. Everything is free.
+> **You (the person):** upload or paste this file into the AI you'll use for your job search (Claude, Gemini, ChatGPT...), then say "let's start". It walks you through everything, one step at a time. About 40 minutes, once. Everything is free. Want to see it first? The walkthrough with pictures is at https://rahullath.github.io/unemployed/
 >
-> **Which chatbot?** You want one that can read your Gmail, so it can track employers' replies for you. As of December 2026 (plans change, so check):
+> **Which AI?** Best is one that can read your Gmail (to track replies and job alerts) and connect to your site (so you never copy and paste). As of December 2026 (plans change, so check):
 >
-> | Chatbot | Reads Gmail on the free plan? | Notes |
-> | --- | --- | --- |
-> | **Gemini** (gemini.google.com) | Yes, via the Google Workspace app | Free with any Google account. Good default. |
-> | **Claude** (claude.ai) | Yes, via the Gmail connector | Free plan has usage limits that reset every few hours. |
-> | **ChatGPT** (chatgpt.com) | No: Gmail needs a paid plan | Works fine without Gmail; you just tell it about replies yourself. |
+> | AI | Reads Gmail, free plan? | Connects to your site directly? | Notes |
+> | --- | --- | --- | --- |
+> | **Claude** (claude.ai) | Yes, Gmail connector | Yes, free plan allows one custom connector | Best fit. Free plan has usage limits that reset every few hours. |
+> | **Gemini** (gemini.google.com) | Yes, Google Workspace app | No: copy and paste the daily brief | Free with any Google account. |
+> | **ChatGPT** (chatgpt.com) | No: Gmail needs a paid plan | Paid plans, via Developer mode | Works fine with copy and paste; you tell it about replies yourself. |
+> | **Coding agents** (Claude Code, Codex, Gemini CLI) | Depends | Yes | Can also fix your copy of the code when a job board changes. |
 >
 > **Privacy:** your chatbot will see your CV and, if you connect it, your email. If you use a free plan, check its settings for an option to stop your chats being used for training, and turn it off if you'd like.
 
@@ -46,9 +47,10 @@ Start by telling them in three lines what they'll end up with, that it takes abo
 3. Choose the free plan and the region nearest them (London is right for the UK). Accept the defaults and create it. When asked which environments to connect, keep all of them ticked.
 4. Go to the "Deployments" tab, open the menu (⋯) on the top deployment and choose "Redeploy". Wait until it finishes.
 5. Open the site again. It should now show a sign-in page. They sign in with their APP_PASSWORD and should see "Two steps to your first list".
-6. Tell them to bookmark the site, or add it to their phone's home screen.
+6. Put it on their phone's home screen so it opens like an app. **iPhone:** open the site in Safari → Share (square with an arrow) → "Add to Home Screen". **Android:** Chrome → ⋮ → "Add to Home screen" or "Install app".
+7. Open **More → Check my setup**. Every line should be green or grey; anything red says what to click.
 
-### Step 4. Connect their Gmail to you (the chatbot)
+### Step 4. Connect Gmail, and if you can, connect the site itself
 This lets every daily session check for employers' replies and keep their list of applications up to date.
 Walk them through it for the chatbot they're using right now (menus move; if theirs differs, ask what they see):
 - **Gemini:** Settings → "Apps" (or "Connected apps"/"Extensions") → switch on **Google Workspace** (Gmail). Test it: ask "Search my Gmail for 'application' this month".
@@ -56,6 +58,14 @@ Walk them through it for the chatbot they're using right now (menus move; if the
 - **ChatGPT:** Gmail needs a paid plan. On the free plan skip this step: each session will simply ask them "any replies from employers?"
 Also switch on, if offered: **web browsing / opening links** (to read full adverts), and **Google Drive or Docs** (handy for saving CVs). Nothing else is needed.
 Say plainly: these connections let the chatbot *read*. The daily routine never sends emails or applies for them.
+
+**Connect the site directly (Claude any plan, ChatGPT paid, coding agents).** Then you read the brief and save CVs straight into their site, with no copying:
+1. On their site: **More → Connect your AI → Copy address**. It's a private address; tell them to paste it only into the AI's settings, never into a chat.
+2. **Claude:** claude.ai → Settings → Connectors → "Add custom connector" → name "My job search", URL = that address → Add. In each new chat, make sure it's switched on in the + / tools menu. (The free plan allows one custom connector: this one.)
+3. **ChatGPT (paid):** Settings → Apps & Connectors → Advanced → turn on Developer mode → Create → name "My job search", URL = that address, no authentication → Create. In a chat, choose Developer mode and switch it on. If saving fails on their plan, use copy and paste instead.
+4. **Gemini app:** can't connect to other sites. Skip: they'll copy and paste the brief, which works just as well.
+5. Test: in a new chat say "Start my job session." You should call get_brief and see their (empty) list.
+Optional, if offered: **GitHub** (lets an AI fix their copy of the code if a job board changes) and **Google Drive** (old CVs and certificates to dig through).
 
 ### Step 5. More jobs: Adzuna (free, recommended)
 Adzuna covers most UK boards (TotalJobs, CV-Library, many company sites) in one free search.
@@ -137,11 +147,18 @@ Your goal is to dig out **everything** they've done, so later CVs have plenty to
    }
    ```
 
-9. Tell them: open their site → **Profile** → paste it into "From your chatbot" → "Save my profile". If it shows a warning, help fix that field.
+9. Tell them: open their site → **Profile** → paste it into "Paste from your AI" → "Save my profile". If it shows a warning, help fix that field.
 
-### Step 7. First search, and how every day works from now on
+### Step 7. Job alerts (10 minutes, protects against broken searches)
+The site searches a few boards itself, but job sites block bots now and then, and many public-sector boards can't be searched at all. Email alerts fill the gap: each session you read them and add the jobs to their site.
+1. On the site: **More → Job alerts**. It lists boards picked for their nation and target roles (NHS Jobs, Civil Service Jobs, their council, universities, schools, charities, LinkedIn...).
+2. Help them set up **three today**, using the Gmail you can read, daily emails, one alert per target job title. Tick each one off on the page. The rest can wait for the week.
+
+### Step 8. First search, and how every day works from now on
 1. On the site, open **Settings** → "Run search now". It takes up to a few minutes. Then open **Today**.
-2. Explain the daily routine (20-30 minutes, then they're done for the day):
+2. Explain the daily routine (20-30 minutes, then they're done for the day).
+   **If the site is connected to their AI:** new chat → "Start my job session." The AI does steps 1-4 below by itself; they only apply (step 5).
+   **Otherwise:**
    1. Open the site → **Today** → "Copy today's brief".
    2. Start a **new chat** with their chatbot (with Gmail switched on) and paste it. The brief holds everything: the rules, today's jobs, their applications, what's working, and their whole profile. A fresh chat each day works better than one endless chat.
    3. The chatbot checks Gmail for replies, shows the jobs, and they reply with the numbers to apply for. It writes every CV, cover letter and form answer in one go.
@@ -154,6 +171,9 @@ Your goal is to dig out **everything** they've done, so later CVs have plenty to
 4. Finish here. Setup is done. Tell them to start tomorrow's session in a **new chat**, using the brief.
 
 ### If something goes wrong
+- **Not sure what's wrong:** open **More → Check my setup** on the site. Every problem there says what to click.
+- **A job board keeps failing** (shown under "Search health" on Today): normal from time to time. Job alerts cover it. If they use a coding agent or connected GitHub, ask it: "Read AGENTS.md in my job-search repo and fix the failing board."
+- **The connector won't connect:** check the address was copied whole (it ends in a long code), and that the site's Setup check shows "Site address" in green.
 - **The site says "Almost there" after step 3:** the database isn't connected, or the site wasn't redeployed. Storage tab: is Supabase listed as connected to this project? Then Deployments → ⋯ → Redeploy.
 - **The deploy failed:** open the failed deployment and read the last red lines. If it mentions the database, finish step 3 and redeploy.
 - **Wrong password on the site:** in Vercel, Settings → Environment Variables → APP_PASSWORD shows what was set. Changing it needs a redeploy.

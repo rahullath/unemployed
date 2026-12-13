@@ -33,7 +33,7 @@ test("training providers and pay-to-train wording are blocked", () => {
 test("senior, closed, old, far and low-paid jobs are dropped", () => {
   assert.equal(exclusion(job({ title: "Senior Data Analyst" }), profile, today), "too senior");
   assert.equal(exclusion(job({ closes: "2026-12-01" }), profile, today), "closed");
-  assert.equal(exclusion(job({ posted: "2026-10-01" }), profile, today), "older than 30 days");
+  assert.equal(exclusion(job({ posted: "2026-10-01" }), profile, today), "posted over 3 weeks ago");
   assert.match(exclusion(job({ distance_miles: 40 }), profile, today)!, /40 miles away/);
   assert.match(exclusion(job({ salary_text: "£11.50 per hour" }), profile, today)!, /pays under/);
 });

@@ -1,4 +1,4 @@
-import { Nav } from "@/components/Nav";
+import { Page } from "@/components/Page";
 import { CopyButton } from "@/components/CopyButton";
 import { ImportProfile } from "@/components/ImportProfile";
 import { getSetting, getProfile } from "@/lib/db";
@@ -17,15 +17,13 @@ export default async function ProfilePage() {
     ...Object.entries(p.form_answers),
   ].filter(([, v]) => v) as [string, string][];
   return (
-    <>
-      <Nav />
-      <main className="mx-auto max-w-3xl space-y-8 px-4 py-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Profile</h1>
+    <Page eyebrow="Profile" title={p.name || "About you"} sub="Everything your AI uses to sell you. The more stories, the better the CVs.">
+      <div className="mt-8 space-y-8">
 
         <section className="card p-5">
-          <h2 className="font-semibold">From your chatbot</h2>
+          <h2 className="font-semibold">Paste from your AI</h2>
           <p className="mb-3 mt-1 text-sm text-muted">
-            Your setup guide ends with your chatbot writing a block of text about you. Paste all of it here. You can do this again any time; it replaces what's saved.
+            Your setup guide ends with your AI writing a block of text about you. Paste all of it here. You can do this again any time; it replaces what's saved.
           </p>
           <ImportProfile />
         </section>
@@ -33,11 +31,11 @@ export default async function ProfilePage() {
         <section className="card p-5">
           <h2 className="font-semibold">Your stories ({p.stories.length})</h2>
           <p className="mt-1 text-sm text-muted">
-            Everything you've done that a CV can use. More stories, better CVs. To add more, start a session and tell your chatbot "dig".
+            Everything you've done that a CV can use. More stories, better CVs. To add more, start a session and tell your AI "dig".
           </p>
           {p.stories.length > 0 && (
-            <ul className="mt-3 space-y-1 text-sm">
-              {p.stories.map((st, i) => <li key={i}><span className="font-medium">{st.title || "Untitled"}</span>{st.when && <span className="text-muted"> · {st.when}</span>}</li>)}
+            <ul className="mt-3 flex flex-wrap gap-1.5 text-sm">
+              {p.stories.map((st, i) => <li key={i} className="chip bg-white text-ink">{st.title || "Untitled"}{st.when && <span className="text-muted">· {st.when}</span>}</li>)}
             </ul>
           )}
         </section>
@@ -63,7 +61,7 @@ export default async function ProfilePage() {
         {p.target_roles.length > 0 && (
           <section>
             <h2 className="font-semibold">Base CVs, one per kind of job</h2>
-            <p className="mb-3 mt-1 text-sm text-muted">For quick applications. Copy the prompt into your chatbot; save the CV it writes as a PDF.</p>
+            <p className="mb-3 mt-1 text-sm text-muted">For quick applications. Copy the prompt into your AI; save the CV it writes as a PDF.</p>
             <div className="flex flex-wrap gap-2">
               {p.target_roles.map((r) => <CopyButton key={r.name} text={categoryPack(p, r.name)} label={`${r.name} CV prompt`} />)}
             </div>
@@ -74,7 +72,7 @@ export default async function ProfilePage() {
           <h2 className="font-semibold">Edit by hand</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <F name="name" label="Name" v={p.name} />
-            <F name="email" label="Email (the morning list goes here)" v={p.email} />
+            <F name="email" label="Email" v={p.email} />
             <F name="phone" label="Phone" v={p.phone} />
             <F name="home_postcode" label="Home postcode" v={p.home_postcode} />
             <F name="max_distance_miles" label="Furthest you'll travel (miles)" v={String(p.max_distance_miles)} />
@@ -88,7 +86,7 @@ export default async function ProfilePage() {
               </select>
             </div>
             <label className="flex items-center gap-2 pt-5 text-sm">
-              <input type="checkbox" name="remote_ok" defaultChecked={p.remote_ok} /> Remote jobs are fine
+              <input type="checkbox" name="remote_ok" defaultChecked={p.remote_ok} className="h-4 w-4 accent-[#e4572e]" /> Remote jobs are fine
             </label>
           </div>
           <T name="target_roles" label="Jobs you want, one per line (name: other words for it)" v={roles} rows={4}
@@ -100,8 +98,8 @@ export default async function ProfilePage() {
           <T name="cv_markdown" label="Your CV" v={p.cv_markdown} rows={10} mono />
           <button className="btn-primary">Save</button>
         </form>
-      </main>
-    </>
+      </div>
+    </Page>
   );
 }
 

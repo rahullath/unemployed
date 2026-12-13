@@ -5,7 +5,7 @@ import type { Profile } from "./profile.ts";
 
 export type Job = {
   id: string;
-  source: "linkedin" | "nhs" | "adzuna" | "reed";
+  source: "linkedin" | "nhs" | "adzuna" | "reed" | "alert" | "self";
   title: string;
   company: string;
   location: string;
@@ -72,6 +72,8 @@ export function salaryRange(text: string): [number | null, number | null] {
   return [Math.min(lo, hi), Math.max(lo, hi)];
 }
 
+export const MAX_AGE_DAYS = 21;
+
 export function daysSince(date: string | null, today: Date): number | null {
   if (!date) return null;
   const d = new Date(date + "T00:00:00Z").getTime();
@@ -126,7 +128,8 @@ export function exclusion(job: Job, profile: Profile, today = new Date()): strin
   const closesIn = daysSince(job.closes, today);
   if (closesIn !== null && closesIn > 0) return "closed";
   const age = daysSince(job.posted, today);
-  if (age !== null && age > 30) return "older than 30 days";
+  // A three-week-old advert already has hundreds of applicants and is usually being shortlisted: not worth the time.
+  if (age !== null && age > MAX_AGE_DAYS) return "posted over 3 weeks ago";
   if (!job.remote || !profile.remote_ok) {
     if (job.distance_miles !== null && job.distance_miles > profile.max_distance_miles)
       return `${Math.round(job.distance_miles)} miles away`;
@@ -164,8 +167,10 @@ export function score(job: Job, profile: Profile, today = new Date()): { score: 
 
   const age = daysSince(job.posted, today);
   if (age !== null) {
-    s += age <= 2 ? 10 : age <= 7 ? 6 : age <= 14 ? 2 : 0;
+    // Early applications get read; late ones join a pile. Freshness is the biggest lever on getting a reply.
+    s += age <= 2 ? 12 : age <= 7 ? 6 : age <= 14 ? 0 : -8;
     if (age <= 2) reasons.push("posted in the last 2 days");
+    else if (age > 14) reasons.push("2+ weeks old: crowded");
   }
 
   const [lo, hi] = salaryRange(job.salary_text);

@@ -1,8 +1,9 @@
-import { Nav } from "@/components/Nav";
+import Link from "next/link";
+import { Page } from "@/components/Page";
 import { getSetting } from "@/lib/db";
 import type { Report } from "@/lib/daily";
 import { runNow, saveKeys, sendTestEmail, newBriefLink } from "@/app/actions";
-import { briefToken } from "@/lib/briefdata";
+import { briefToken, siteUrl } from "@/lib/briefdata";
 import { CopyButton } from "@/components/CopyButton";
 
 export const dynamic = "force-dynamic";
@@ -14,22 +15,32 @@ export default async function Settings() {
   const run = await getSetting<Report | null>("last_run", null);
   const err = await getSetting<{ at: string; message: string } | null>("last_error", null);
   const test = await getSetting<{ at: string; result: string } | null>("last_test_email", null);
-  const host = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
-  const link = `${host}/brief/${await briefToken()}`;
+  const link = `${siteUrl()}/brief/${await briefToken()}`;
   const gmail = await getSetting<string | null>("gmail_checked_until", null);
   return (
-    <>
-      <Nav />
-      <main className="mx-auto max-w-3xl space-y-8 px-4 py-6">
-        <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
+    <Page eyebrow="More" title="Settings">
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        {[
+          ["/connect", "Connect your AI", "Let Claude, ChatGPT or a coding agent work on this site directly. No copying."],
+          ["/alerts", "Job alerts", "Boards to get email alerts from. Your AI adds them here, even when bot searches fail."],
+          ["/setup", "Check my setup", "Every part of the site, tested, with what to do if something's off."],
+          ["/setup#install", "Put it on my home screen", "Opens like an app on your phone."],
+        ].map(([href, t, d]) => (
+          <Link key={href} href={href} className="card group p-4 transition hover:-translate-y-px">
+            <p className="font-semibold">{t} <span className="text-accent transition group-hover:translate-x-0.5">→</span></p>
+            <p className="mt-1 text-sm text-muted">{d}</p>
+          </Link>
+        ))}
+      </div>
+      <div className="mt-8 space-y-6">
 
         <section className="card space-y-3 p-5">
-          <h2 className="font-semibold">Your brief link</h2>
+          <h2 className="font-semibold">Your brief link (read-only)</h2>
           <p className="text-sm text-muted">
             For chatbots that can open links. Anyone with this link can read your brief (your jobs, applications and CV), so
-            keep it to your chatbot. Gmail last checked: {gmail || "never"}.
+            keep it to your AI. Gmail last checked: {gmail || "never"}.
           </p>
-          <p className="break-all rounded-lg bg-paper p-2 font-mono text-xs">{link}</p>
+          <p className="break-all rounded-xl bg-paper p-3 font-mono text-xs">{link}</p>
           <div className="flex flex-wrap gap-2">
             <CopyButton text={link} label="Copy link" />
             <form action={newBriefLink}><button className="btn-quiet">Make a new link (the old one stops working)</button></form>
@@ -46,15 +57,15 @@ export default async function Settings() {
             <K name="adzuna_key" label="Adzuna app key" status={mask(keys.adzuna_key)} />
           </div>
           <K name="reed_key" label="Reed key — optional, ranked lower (lots of agency and training adverts)" status={mask(keys.reed_key)} />
-          <details className="rounded-lg bg-paper p-3 text-sm">
-            <summary className="cursor-pointer text-muted">Optional: also email me the list each morning</summary>
+          <details className="rounded-xl bg-paper p-4 text-sm">
+            <summary className="text-muted">Optional: also email me the list each morning</summary>
             <p className="mb-2 mt-2 text-muted">Needs a free Resend account made with the same email as your profile. Most people don't need this.</p>
             <K name="resend_key" label="Resend key" status={mask(keys.resend_key)} />
           </details>
           <button className="btn-primary">Save keys</button>
         </form>
 
-        <section className="card space-y-3 p-5">
+        <section id="search" className="card scroll-mt-20 space-y-3 p-5">
           <h2 className="font-semibold">Search</h2>
           <p className="text-sm text-muted">Runs by itself every morning at about 6am, so the list is ready when you start your session. Run it now to see results straight away.</p>
           <div className="flex flex-wrap gap-2">
@@ -65,7 +76,7 @@ export default async function Settings() {
           {test && <p className="text-sm text-muted">Test email: {test.result}</p>}
           {err && (!run || err.at > run.started) && <p className="text-sm text-warn">Last run stopped: {err.message}</p>}
           {run && (
-            <div className="rounded-lg bg-paper p-3 text-sm">
+            <div className="rounded-xl bg-paper p-4 text-sm">
               <p className="font-medium">Last run, {new Date(run.started).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</p>
               <p className="mt-1 text-muted">
                 {run.found} found · {run.new} new · {run.kept} kept · {run.picked} picked · email {run.email}
@@ -83,8 +94,8 @@ export default async function Settings() {
             </div>
           )}
         </section>
-      </main>
-    </>
+      </div>
+    </Page>
   );
 }
 

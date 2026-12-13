@@ -1,4 +1,5 @@
-import { hasDb, getSetting } from "@/lib/db";
+import { sameSecret } from "@/lib/mcp";
+import { hasDb, getSetting, setSetting } from "@/lib/db";
 import { loadBrief } from "@/lib/briefdata";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +9,8 @@ export const dynamic = "force-dynamic";
 export async function GET(_: Request, { params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const want = hasDb ? await getSetting<string>("brief_token", "") : "";
-  if (!want || token.length < 32 || token !== want) return new Response("Not found", { status: 404 });
+  if (!want || token.length < 32 || !sameSecret(token, want)) return new Response("Not found", { status: 404 });
+  await setSetting("brief_last_seen", new Date().toISOString());
   return new Response(await loadBrief(), {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
   });
