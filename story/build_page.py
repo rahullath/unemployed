@@ -102,9 +102,9 @@ body = f"""<main><header><p class="key">Weltschmerz build nine</p>
 <li>One candidate, one region, five weeks. This is not a market study.</li>
 <li>A missing closing date means we could not read one, not that the board had none.</li>
 <li>Aggregates only. No company names, no links, no notes are published.</li></ul></aside>
-<footer><p class="cap">Code: MIT. Figures and text: CC BY 4.0. Page weight: PAGE_WEIGHT. No scripts, no external requests. Built with the <a href="https://weltschmerz-labs.vercel.app">Weltschmerz</a> design system. Fonts fall back to system faces.</p></footer></main>"""
+<footer><p class="cap"><a href="../">What came out of this: a free, open-source job search you run yourself</a>.</p><p class="cap">Code: MIT. Figures and text: CC BY 4.0. Page weight: PAGE_WEIGHT. No scripts, no external requests. Built with the <a href="https://weltschmerz-labs.vercel.app">Weltschmerz</a> design system. Fonts fall back to system faces.</p></footer></main>"""
 
-page = f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The job board, counted</title><meta name="description" content="{total:,} job listings, {M["with closing date"]} closing dates, {F["read and vetted"]} adverts read, {F["interview invite"]} interview. Counted in marks."><style>{CSS}</style></head><body>{body}</body></html>'
+page = f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The job board, counted: 1,908 listings, 1 interview</title><link rel="canonical" href="https://rahullath.github.io/unemployed/story/"><meta name="description" content="{total:,} job listings, {M["with closing date"]} closing dates, {F["read and vetted"]} adverts read, {F["interview invite"]} interview. Counted in marks."><style>{CSS}</style></head><body>{body}</body></html>'
 size = len(page.encode()) + 12
 page = page.replace("PAGE_WEIGHT", f"{size/1024:.1f} KB")
 (ROOT.parent / "docs" / "story").mkdir(parents=True, exist_ok=True)

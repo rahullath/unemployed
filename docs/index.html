@@ -3,24 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>unemployed: tailored job applications with your own AI (free, open source)</title>
-<meta name="description" content="A free, open-source job search you run yourself. Fresh jobs every morning, scams and stale adverts removed, ranked by your chances, and a tailored CV and cover letter for every job, written by the AI you already use: Claude, ChatGPT or Gemini.">
+<title>Job hunting when AI screens your CV: a free, open-source job search you run yourself</title>
+<meta name="description" content="Employers use AI to screen CVs and every advert gets hundreds of applicants. A free, open-source job search that finds fresh jobs each morning, drops stale and fake adverts, and has your own AI tailor each CV and cover letter, so applying takes 20 minutes, not your whole day.">
+<meta name="keywords" content="AI CV screening, applicant tracking system, ATS CV, tailored CV, cover letter, job search UK, entry-level jobs, graduate jobs, NHS jobs, job application tracker, open source, free, Claude, ChatGPT, Gemini, Mistral Le Chat, Ollama, MCP">
 <link rel="canonical" href="https://rahullath.github.io/unemployed/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tailored job applications with your own AI. Free and open source.">
-<meta property="og:description" content="A few strong applications every morning instead of hundreds of spam ones. Fresh jobs, ranked by your chances, a CV and letter for each.">
+<meta property="og:site_name" content="unemployed">
+<meta property="og:title" content="Job hunting when AI screens your CV first">
+<meta property="og:description" content="Software reads your application before a person does. A free, open-source way to keep up without spending hours on every application.">
 <meta property="og:url" content="https://rahullath.github.io/unemployed/">
 <meta property="og:image" content="https://rahullath.github.io/unemployed/img/today.jpg">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbf8f3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,400..600,50&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"unemployed","applicationCategory":"BusinessApplication",
- "operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
- "description":"Free, open-source, self-hosted job search: fresh jobs every morning, ranked by your chances, with a tailored CV and cover letter for each written by your own AI.",
- "url":"https://rahullath.github.io/unemployed/","codeRepository":"https://github.com/rahullath/unemployed","license":"https://opensource.org/licenses/MIT"}
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","name":"unemployed","applicationCategory":"BusinessApplication","operatingSystem":"Web",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
+  "description":"Free, open-source, self-hosted job search: fresh jobs every morning, stale and fake adverts removed, and a tailored CV and cover letter for each job written with your own AI.",
+  "url":"https://rahullath.github.io/unemployed/","license":"https://opensource.org/licenses/MIT",
+  "sameAs":["https://github.com/rahullath/unemployed"]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. GitHub, Vercel's Hobby plan, Supabase's free plan and Adzuna's API cover one person. The writing happens in whichever AI you already use, including free and open-source ones."}},
+  {"@type":"Question","name":"Who can see my CV and applications?","acceptedAnswer":{"@type":"Answer","text":"Only you. Each person runs their own copy with their own database. The project's authors never see anything."}},
+  {"@type":"Question","name":"Will it make things up on my CV?","acceptedAnswer":{"@type":"Answer","text":"No. It rewrites what you've done in the advert's words, but employers, job titles, dates and qualifications are never changed."}},
+  {"@type":"Question","name":"Does it apply for me?","acceptedAnswer":{"@type":"Answer","text":"No. You send each application yourself, with the CV, letter and form answers ready. Mass auto-applying is how CVs get ignored."}},
+  {"@type":"Question","name":"Is it cheating to use AI for job applications?","acceptedAnswer":{"@type":"Answer","text":"Most employers already use software, often AI, to filter applications. Using your own AI to describe your real experience in the advert's language is keeping up, as long as everything on the CV is true."}}
+ ]}
+]}
 </script>
 <style>
 :root{--paper:#fbf8f3;--ink:#1d1b24;--muted:#6e6a76;--line:#ece6dc;--accent:#e4572e;--soft:#fdeee6;--mint:#e3f5ec;--mint-ink:#1f7a4d;--sun:#fff4cf;--sky:#e9f0ff;--sky-ink:#2f55c7}
@@ -72,6 +85,8 @@ details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:
 summary{cursor:pointer;font-weight:600;list-style:none}
 summary::-webkit-details-marker{display:none}
 details p{color:var(--muted);margin:10px 0 0}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 18px;color:var(--muted);max-width:44em;margin:28px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.toc a{font-size:14px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--muted)}.toc a:hover{color:var(--ink)}
 footer{padding:50px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
 code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
 @media (max-width:820px){.hero,.split{grid-template-columns:1fr}.phone{margin:0 auto}nav a.l.h{display:none}}
@@ -79,85 +94,111 @@ code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 
 </head>
 <body>
 <div class="wrap">
-<nav>
+<nav aria-label="Main">
   <a class="logo" href="./"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></span>unemployed</a>
-  <a class="l h" href="#how">How it works</a>
+  <a class="l h" href="#what-it-does">What it does</a>
+  <a class="l h" href="#ai-tools">AI tools</a>
   <a class="l h" href="#setup">Set up</a>
-  <a class="l" href="https://github.com/rahullath/unemployed">GitHub ★</a>
+  <a class="l" href="https://github.com/rahullath/unemployed">GitHub</a>
 </nav>
 
 <header class="hero">
   <div>
-    <p class="eyebrow">Free · open source · yours alone</p>
-    <h1>Apply to the <em>right</em> five jobs today.</h1>
-    <p class="lead">Not hundreds of spam applications. Every morning your own job search site finds fresh jobs, drops the scams and stale adverts, and ranks the rest by your chances. Then the AI you already use writes a CV and cover letter for each one, in your voice. Twenty minutes, done.</p>
+    <p class="eyebrow">A free, open-source job search you run yourself</p>
+    <h1>Job hunting when <em>AI screens your CV</em> first.</h1>
+    <p class="lead">Software reads your application before any person does. Every advert gets hundreds of applicants within days. Tailoring one CV properly takes an hour, and half the listings are stale, closed or fake. This is a way to keep up with that without giving it your whole day.</p>
     <div class="row">
-      <a class="btn a" href="#setup">Set up yours, free</a>
-      <a class="btn g" href="https://github.com/rahullath/unemployed">Star it on GitHub</a>
+      <a class="btn a" href="#setup">Set up your own, free</a>
+      <a class="btn g" href="https://github.com/rahullath/unemployed">Code on GitHub</a>
     </div>
   </div>
-  <div class="phone"><img src="img/phone.jpg" alt="The site on a phone: a morning greeting, today's session and bottom tabs"></div>
+  <div class="phone"><img src="img/phone.jpg" alt="The job search site on a phone: a morning greeting, today's session and the list of jobs"></div>
 </header>
 
-<section id="how">
-  <p class="eyebrow">Not another auto-apply bot</p>
-  <h2>Built to get replies, not to send volume.</h2>
+<section id="problem">
+  <p class="eyebrow">The job market now</p>
+  <h2>Hours per application, read by a filter in seconds</h2>
   <div class="grid">
-    <div class="card"><span class="tag" style="background:var(--soft);color:var(--accent)">Tailored</span><h3>A CV for every advert</h3><p>Rewritten in that advert's words, from everything you've done: part-time jobs, uni projects, volunteering. Never one generic CV sent everywhere.</p></div>
-    <div class="card"><span class="tag" style="background:var(--mint);color:var(--mint-ink)">Ranked</span><h3>Best chances first</h3><p>A 0-100 score with reasons: title match, skills asked for, distance, freshness, pay, and whether the employer posted it directly.</p></div>
-    <div class="card"><span class="tag" style="background:var(--sun);color:#8a5a00">Fresh</span><h3>No stale or closed jobs</h3><p>A three-week-old advert already has hundreds of applicants. Those go, along with anything closed. Jobs from the last two days rank highest.</p></div>
-    <div class="card"><span class="tag" style="background:var(--sky);color:var(--sky-ink)">Asks</span><h3>Asks before assuming</h3><p>If an advert wants a skill your profile doesn't mention, your AI asks whether you've used it, even a little, and remembers your answer.</p></div>
-    <div class="card"><span class="tag" style="background:var(--soft);color:var(--accent)">Focused</span><h3>No time wasted</h3><p>Strict session rules for the AI: no chit-chat, one next step at a time. Every 10 applications it reviews what gets replies and adjusts.</p></div>
-    <div class="card"><span class="tag" style="background:var(--mint);color:var(--mint-ink)">Safe</span><h3>Scams filtered out</h3><p>Pay-to-start "guaranteed job" courses, training schemes posing as jobs, gig platforms and talent pools are removed, each with its reason.</p></div>
+    <div class="card"><h3>Applicant tracking systems and AI screening</h3><p>Most larger employers run CVs through an ATS, and more and more of them through AI. If your CV doesn't use the advert's words, it can be dropped before a person sees it.</p></div>
+    <div class="card"><h3>Hundreds of applicants per advert</h3><p>Popular adverts fill up in the first few days. By week three you're one of hundreds, and shortlisting has often started.</p></div>
+    <div class="card"><h3>Listings you can't trust</h3><p>Closed jobs left up, adverts with no closing date, agencies reposting the same role, and "jobs" that are really paid training courses.</p></div>
+  </div>
+  <p class="note">One search, counted: across five weeks a job board returned 1,908 listings. 35 showed a closing date, 185 had an advert that could actually be read, and it led to 1 interview. <a href="story/">See the whole count</a>.</p>
+  <p class="note">So employers use AI to read applications, applicants use AI to write them, and the person in the middle spends the day writing prompts and copying text between the two. This project doesn't fix that. It makes the copying short, so you get your evenings back.</p>
+</section>
+
+<section id="what-it-does">
+  <p class="eyebrow">What it does</p>
+  <h2>A few careful applications a day instead of a hundred careless ones</h2>
+  <div class="grid">
+    <div class="card"><h3>Tailors each CV to the advert</h3><p>One CV and cover letter per job, using the advert's own wording, drawn from everything you've done: part-time work, courses, projects, volunteering. That's what gets past a keyword filter.</p></div>
+    <div class="card"><h3>Applies early</h3><p>Adverts older than three weeks are dropped, and those posted in the last two days come first. Closed jobs and jobs past their closing date never show up.</p></div>
+    <div class="card"><h3>Ranks by your chances</h3><p>Each job gets a 0-100 score with reasons: title match, skills it asks for, distance, freshness, pay, and whether the employer posted it directly.</p></div>
+    <div class="card"><h3>Asks what you know</h3><p>When an advert asks for a skill your profile doesn't mention, your AI asks whether you've used it, even a little, rather than assuming you haven't. Your answer is remembered.</p></div>
+    <div class="card"><h3>Filters out scams</h3><p>Pay-to-start "guaranteed job" courses, training schemes posing as jobs, gig platforms and talent pools are removed. Each removal is listed with its reason.</p></div>
+    <div class="card"><h3>Keeps it to 20-30 minutes</h3><p>Strict rules for the AI: no chat for the sake of it, one next step at a time. Every 10 applications it looks at what got replies and adjusts.</p></div>
   </div>
 </section>
 
-<section>
-  <p class="eyebrow">A day with it</p>
-  <h2>Open it, talk to your AI, apply, done.</h2>
+<section id="day">
+  <p class="eyebrow">A normal day</p>
+  <h2>What a 20-minute session looks like</h2>
   <div class="split">
-    <div class="shot"><img src="img/today.jpg" alt="Today page with the session card, a job ready to apply and today's jobs" loading="lazy"></div>
+    <div class="shot"><img src="img/today.jpg" alt="The Today page: session steps, a job ready to apply for, and today's jobs grouped by place with fit scores" loading="lazy"></div>
     <div>
       <ol class="steps" style="margin-top:0">
-        <li><div><b>6am: the search runs</b><span>Fresh jobs near you, under every title employers use for the job you want.</span></div></li>
+        <li><div><b>6am: the search runs</b><span>Fresh jobs near you, under every title employers use for the work you want.</span></div></li>
         <li><div><b>Your AI checks your email</b><span>Replies from employers update your applications. Job-alert emails add more jobs.</span></div></li>
-        <li><div><b>Pick three to five</b><span>It recommends the best and freshest. You reply with numbers.</span></div></li>
-        <li><div><b>Every application, written</b><span>CV, cover letter and form answers per job, saved to your site.</span></div></li>
-        <li><div><b>Apply and tap “I applied”</b><span>Download the CV as PDF, copy the letter, send. That's today done.</span></div></li>
+        <li><div><b>You pick three to five</b><span>It suggests the freshest and best-matched. You reply with numbers.</span></div></li>
+        <li><div><b>Each application gets written</b><span>CV, cover letter and form answers for each job, saved to your site.</span></div></li>
+        <li><div><b>You apply and tap "I applied"</b><span>Download the CV as a PDF, copy the letter, send it yourself.</span></div></li>
       </ol>
     </div>
   </div>
 </section>
 
-<section>
-  <p class="eyebrow">Your AI, your choice</p>
-  <h2>Works with what you already use.</h2>
+<section id="ai-tools">
+  <p class="eyebrow">Which AI to use</p>
+  <h2>Works with free, paid and open-source AI tools</h2>
+  <p class="lead" style="margin-bottom:0">Any AI that can read text can run a session by copy and paste. Some can also connect to your site directly (through the open Model Context Protocol), so there's nothing to copy.</p>
+  <h3 style="margin-top:34px">Chat apps</h3>
   <table>
-    <tr><th>AI</th><th>Reads your Gmail</th><th>Works on your site directly</th></tr>
-    <tr><td><b>Claude</b></td><td class="y">Free plan</td><td class="y">Free plan (one custom connector)</td></tr>
-    <tr><td><b>Gemini</b></td><td class="y">Free plan</td><td>Copy and paste the daily brief</td></tr>
-    <tr><td><b>ChatGPT</b></td><td>Paid plans</td><td>Paid plans (Developer mode), or copy and paste</td></tr>
-    <tr><td><b>Claude Code, Codex, Gemini CLI</b></td><td>Varies</td><td class="y">Yes, and can fix the code too</td></tr>
+    <tr><th>Tool</th><th>Cost</th><th>Connects to your site</th><th>Reads your Gmail</th></tr>
+    <tr><td><b>Claude</b></td><td>Free plan</td><td class="y">Yes, one custom connector on the free plan</td><td class="y">Yes</td></tr>
+    <tr><td><b>Mistral Le Chat</b></td><td>Free plan</td><td class="y">Yes, custom MCP connectors</td><td>Check its connectors list</td></tr>
+    <tr><td><b>ChatGPT</b></td><td>Free / paid</td><td>Paid plans, in Developer mode</td><td>Paid plans</td></tr>
+    <tr><td><b>Gemini</b></td><td>Free plan</td><td>Copy and paste</td><td class="y">Yes</td></tr>
+    <tr><td><b>Microsoft Copilot, DeepSeek, others</b></td><td>Free</td><td>Copy and paste</td><td>Paste replies in yourself</td></tr>
   </table>
+  <h3 style="margin-top:34px">Open source and run on your own computer</h3>
+  <table>
+    <tr><th>Tool</th><th>What it is</th><th>Connects to your site</th></tr>
+    <tr><td><b>Open WebUI</b> + <b>Ollama</b></td><td>Open-source chat app with free local models</td><td class="y">Yes (MCP over HTTP)</td></tr>
+    <tr><td><b>LM Studio</b></td><td>Free desktop app for local models</td><td class="y">Yes (turn on remote MCP in its settings)</td></tr>
+    <tr><td><b>Goose</b></td><td>Open-source AI agent (Linux Foundation)</td><td class="y">Yes (remote extension)</td></tr>
+    <tr><td><b>Gemini CLI</b></td><td>Open-source command-line agent, free with a Google account</td><td class="y">Yes</td></tr>
+    <tr><td><b>Claude Code, Codex, Cursor</b></td><td>Coding agents</td><td class="y">Yes, and they can fix the code too</td></tr>
+  </table>
+  <p class="note">Small local models run on your own machine for free, but they write weaker letters and follow the session rules less reliably than the big hosted ones. Worth it if privacy matters most to you; use a larger model if your computer can manage it.</p>
   <div class="split">
-    <div><h3>Connected, it just runs.</h3><p>Paste one private address into your AI's settings. From then on you say “Start my job session” and it reads your brief, writes the applications and saves them to your site. No AI plan? Copy and paste works for everything.</p></div>
-    <div class="shot"><img src="img/connect.jpg" alt="Connect your AI page with a private address and instructions per AI" loading="lazy"></div>
+    <div><h3>Connected, you just start the session</h3><p>Paste one private address into your AI's settings. Then you say "Start my job session" and it reads your brief, writes the applications and saves them to your site. With no AI plan at all, copy and paste does everything.</p></div>
+    <div class="shot"><img src="img/connect.jpg" alt="The Connect your AI page: a private address and steps for each AI" loading="lazy"></div>
   </div>
 </section>
 
-<section>
-  <p class="eyebrow">Honest about what breaks</p>
-  <h2>When job sites block the bots, you still get jobs.</h2>
+<section id="blocked">
+  <p class="eyebrow">When searches fail</p>
+  <h2>When job sites block automated searches</h2>
   <div class="split">
-    <div class="shot"><img src="img/health.jpg" alt="Search health: NHS Jobs and Adzuna working, LinkedIn failed, with what to do" loading="lazy"></div>
-    <div><p>Job sites block automated searches from time to time. Instead of hiding it, your Today page shows the health of every board, and what to do about it.</p><p>The Job alerts page picks the boards to get email alerts from, for your nation and the jobs you want: NHS Jobs, NHS Scotland, Civil Service Jobs, councils, universities, schools, charities, LinkedIn and Indeed. Your AI reads them each session and adds the jobs.</p></div>
+    <div class="shot"><img src="img/health.jpg" alt="Search health: NHS Jobs and Adzuna working, LinkedIn failing, with what to do about it" loading="lazy"></div>
+    <div><p>Job sites block automated searches now and then. Your Today page shows the health of every board, and what to do when one fails.</p><p>The <a href="#setup">job alerts page</a> lists the boards to get email alerts from, for your part of the UK and the work you want: NHS Jobs, NHS Scotland, Civil Service Jobs, councils, universities, schools, charities, LinkedIn and Indeed. Your AI reads those emails each session and adds the jobs, so you still get a list when every automated search is down.</p></div>
   </div>
 </section>
 
 <section id="setup">
-  <p class="eyebrow">Set up · about 40 minutes, once · free</p>
-  <h2>Your AI walks you through it.</h2>
-  <p class="lead" style="margin-bottom:0">No coding. Download the setup guide, give it to Claude, Gemini or ChatGPT, and say “let's start”. It explains each click. Here's what you'll do.</p>
+  <p class="eyebrow">Set up</p>
+  <h2>Set up your own copy: free, about 40 minutes</h2>
+  <p class="lead" style="margin-bottom:0">No coding. Download the setup guide, give it to your AI (any of the ones above), and say “let's start”. It explains each click. Here's what you'll do.</p>
   <div class="row" style="margin-top:22px">
     <a class="btn a" href="https://raw.githubusercontent.com/rahullath/unemployed/main/SETUP_WITH_YOUR_CHATBOT.md" download>Download the setup guide</a>
     <a class="btn g" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frahullath%2Funemployed&project-name=job-search&repository-name=job-search&env=APP_PASSWORD,CRON_SECRET&envDescription=APP_PASSWORD%20is%20the%20password%20for%20your%20site.%20CRON_SECRET%20is%20any%20long%20random%20text.&envLink=https%3A%2F%2Fgithub.com%2Frahullath%2Funemployed%2Fblob%2Fmain%2FSETUP_WITH_YOUR_CHATBOT.md">Or jump straight to Deploy</a>
@@ -172,15 +213,16 @@ code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 
     <li><div><b>Put it on your home screen</b><span>iPhone: Safari → Share → Add to Home Screen. Android: Chrome → ⋮ → Install app.</span></div></li>
   </ol>
   <div class="split">
-    <div><h3>Not sure it's all working?</h3><p>The Setup check page tests every part of your site: database, morning search, profile, AI connection and alerts. Anything off says exactly what to click.</p></div>
+    <div><h3>Check that it all works</h3><p>The Setup check page tests every part of your site: database, morning search, profile, AI connection and alerts. Anything off says exactly what to click.</p></div>
     <div class="shot"><img src="img/setup.jpg" alt="Setup check page listing each part with a green tick or what to fix" loading="lazy"></div>
   </div>
 </section>
 
-<section>
+<section id="faq">
   <p class="eyebrow">Questions</p>
-  <h2>Fair questions.</h2>
-  <details><summary>Is it really free?</summary><p>Yes. GitHub, Vercel's Hobby plan, Supabase's free plan and Adzuna's API all cover one person. The writing happens in your own AI, on whatever plan you already have.</p></details>
+  <h2>Common questions</h2>
+  <details><summary>Is it really free?</summary><p>Yes. GitHub, Vercel's Hobby plan, Supabase's free plan and Adzuna's API all cover one person. The writing happens in whichever AI you already use, including free and open-source ones.</p></details>
+  <details><summary>Is it cheating to use AI for job applications?</summary><p>Most employers already use software, often AI, to filter applications. Using your own AI to describe your real experience in the advert's language is keeping up, as long as everything on the CV is true.</p></details>
   <details><summary>Who can see my CV and applications?</summary><p>Only you. Each person runs their own copy with their own database. The project's authors never see anything. Your AI sees what you give it, as it would anyway.</p></details>
   <details><summary>Will it make things up on my CV?</summary><p>No. It sells hard: everything you've done, in the advert's words, with tools you know a little listed as “Also familiar with”. But employers, job titles, dates and qualifications are never changed, because reference checks confirm exactly those.</p></details>
   <details><summary>Does it apply for me?</summary><p>No, on purpose. You send each application yourself, about two minutes each, with everything ready. Auto-applying is how CVs end up ignored.</p></details>
@@ -189,6 +231,7 @@ code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 
 </section>
 
 <footer>
+  <p><a href="#problem">The job market now</a> · <a href="#what-it-does">What it does</a> · <a href="#day">A normal day</a> · <a href="#ai-tools">AI tools</a> · <a href="#blocked">When searches fail</a> · <a href="#setup">Set up</a> · <a href="#faq">Questions</a></p>
   <p><b style="color:var(--ink)">unemployed</b> is MIT-licensed and made in the open. <a href="https://github.com/rahullath/unemployed">Code on GitHub</a> · <a href="https://github.com/rahullath/unemployed/blob/main/CONTRIBUTING.md">Add your country</a> · <a href="story/">Why it exists: one job search, counted</a></p>
   <p>Screenshots show a made-up person and made-up jobs.</p>
 </footer>

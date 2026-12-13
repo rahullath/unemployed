@@ -49,6 +49,17 @@ export default async function Connect() {
           "So use the Today page: copy the brief, paste Gemini's answer back. Same result, two extra pastes.",
           "Gemini CLI on a computer can connect: add the address as an httpUrl server in ~/.gemini/settings.json (see below).",
         ]} />
+        <Option name="Mistral Le Chat" tag="works on the free plan" tagClass="bg-mint text-mint-ink" steps={[
+          "Le Chat → Connectors → Custom MCP Connector.",
+          "Name: myjobsearch (no spaces). URL: the address above. Save.",
+          "In a chat, switch the connector on and say “Start my job session.”",
+        ]} />
+        <Option name="Open source, on your own computer" tag="Open WebUI, LM Studio, Goose" tagClass="bg-paper text-muted" steps={[
+          "Open WebUI (with Ollama): Settings → Tools / Connections → add an MCP server of type Streamable HTTP with the address above.",
+          "LM Studio: turn on remote MCP (Developer settings), then add the address as a remote server in mcp.json.",
+          "Goose: goose configure → Add extension → Remote extension (Streamable HTTP) → paste the address.",
+          "Small local models write weaker letters and follow the session rules less reliably. Use the biggest model your computer runs well.",
+        ]} />
         <Option name="Coding agents" tag="Claude Code, Codex, Gemini CLI, Cursor…" tagClass="bg-paper text-muted" steps={[
           "Add the address as a remote (HTTP) MCP server. Claude Code: claude mcp add --transport http jobs <address>",
           "Gemini CLI, in ~/.gemini/settings.json: { \"mcpServers\": { \"jobs\": { \"httpUrl\": \"<address>\" } } }",

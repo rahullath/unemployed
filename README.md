@@ -1,9 +1,10 @@
-# unemployed: tailored job applications with your own AI (free, open source)
+# unemployed: a free, open-source job search for when AI screens your CV first
 
-**A few strong, tailored applications every morning instead of hundreds of spam ones.** Your own private job search site
-finds fresh jobs, drops the scams and stale adverts, ranks the rest by your chances, and hands them to the AI you
-already use (Claude, ChatGPT, Gemini or a coding agent). It writes a CV and cover letter for each job, in your voice and
-the advert's words. Twenty to thirty minutes a day, then you're done.
+Software reads your application before any person does, every advert gets hundreds of applicants within days, and
+tailoring one CV properly takes an hour. **unemployed** is a job search you run yourself, for free: each morning it
+finds fresh jobs, drops stale, closed and fake adverts, and ranks the rest by your chances. Then the AI you already use
+(free, paid or open source) writes a CV and cover letter for each job in the advert's words. Twenty to thirty minutes a
+day, then you're done.
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-e4572e)](LICENSE)
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frahullath%2Funemployed&project-name=job-search&repository-name=job-search&env=APP_PASSWORD,CRON_SECRET&envDescription=APP_PASSWORD%20is%20the%20password%20for%20your%20site.%20CRON_SECRET%20is%20any%20long%20random%20text.&envLink=https%3A%2F%2Fgithub.com%2Frahullath%2Funemployed%2Fblob%2Fmain%2FSETUP_WITH_YOUR_CHATBOT.md)
@@ -12,9 +13,9 @@ the advert's words. Twenty to thirty minutes a day, then you're done.
 
 <p align="center"><img src="docs/img/today.jpg" alt="The Today page: a session card, one application ready to send, and today's best jobs grouped by place with fit scores" width="640"></p>
 
-## Not another auto-apply bot
+## A few careful applications instead of a hundred careless ones
 
-Auto-apply tools fire the same CV at every opening, and recruiters bin them. This does the opposite:
+Auto-apply tools fire the same CV at every opening, and the filters bin them. This does the opposite:
 
 - **Tailored to every single advert.** One CV and one cover letter per job, rewritten in that advert's language, from
   everything you've ever done: part-time work, uni projects, volunteering. Never a generic CV.
@@ -45,14 +46,19 @@ give it to your AI and say "let's start". It walks you through each click:
 
 The site has a **Setup check** page that tests every part and says what to click if something's off.
 
-## Works with the AI you already have
+## Works with free, paid and open-source AI
 
-| Your AI | How it works |
-| --- | --- |
-| **Claude** (free plan works) | Add your site as a custom connector. Then just say "Start my job session": it reads your brief and Gmail, writes the applications and saves them to your site. |
-| **ChatGPT** | Paid plans: connect the site in Developer mode. Free plan: copy today's brief in, paste its answer back. |
-| **Gemini** | Reads your Gmail on the free plan. Copy the brief in, paste the answer back. |
-| **Claude Code, Codex, Gemini CLI, Cursor** | Connect the site as an MCP server, and point the agent at the repo. [`AGENTS.md`](AGENTS.md) tells it how to fix a job board that changed. |
+Any AI that can read text can run a session by copy and paste. These can also connect to your site directly:
+
+| AI | Cost | Notes |
+| --- | --- | --- |
+| **Claude** | Free plan works | One custom connector on the free plan, plus Gmail. |
+| **Mistral Le Chat** | Free plan works | Custom MCP connectors. |
+| **ChatGPT** | Paid plans | Developer mode. Free plan: copy and paste. |
+| **Gemini** | Free | Reads Gmail; copy and paste for the site. |
+| **Open WebUI + Ollama**, **LM Studio** | Free, open source / local | Run models on your own computer. Smaller models write weaker letters. |
+| **Goose**, **Gemini CLI** | Free, open source | Agents with MCP support. |
+| **Claude Code, Codex, Cursor** | Varies | Can also fix the code; see [`AGENTS.md`](AGENTS.md). |
 
 Your site speaks the [Model Context Protocol](https://modelcontextprotocol.io) (a small, dependency-free server in
 `lib/mcp.ts`). Its tools: `get_brief`, `save_session`, `list_jobs`, `get_job`, `set_status`, `add_jobs`, `run_search`.
