@@ -1,7 +1,7 @@
 // The morning run: search every board for every target role, drop the junk, score the rest, pick the best 10.
-import { hasDb, sql, getSetting, setSetting } from "./db.ts";
+import { hasDb, sql, getSetting, setSetting, getProfile } from "./db.ts";
 import { EMPTY_PROFILE, type Profile } from "./profile.ts";
-import { exclusion, score, salaryRange, type Job } from "./rules.ts";
+import { exclusion, score, salaryRange, roleMatch, type Job } from "./rules.ts";
 import { SOURCES, type Keys, type Raw } from "./sources.ts";
 import { locate, miles, townFor } from "./geo.ts";
 import { sendMorningEmail } from "./email.ts";
@@ -70,7 +70,7 @@ export async function judge(raw: Raw[], profile: Profile, today = new Date()) {
 
 export async function runDaily({ send = true } = {}): Promise<Report> {
   if (!hasDb) throw new Error("No database is connected to this site yet.");
-  const profile = await getSetting<Profile>("profile", EMPTY_PROFILE);
+  const profile = await getProfile();
   const keys = await getSetting<Keys>("keys", {});
   if (!profile.target_roles.length) throw new Error("Add your profile first (Profile page).");
   const report: Report = {
@@ -91,6 +91,7 @@ export async function runDaily({ send = true } = {}): Promise<Report> {
         id: j.id, source: j.source, title: j.title, company: j.company, location: j.location, url: j.url,
         salary_text: j.salary_text, salary_min: lo, posted: j.posted, closes: j.closes, description: j.description,
         distance_miles: j.distance_miles, score: j.score, reasons: sql.json(j.reasons) as never, excluded: j.excluded,
+        role: roleMatch(j.title, profile).role,
       })}
       on conflict do nothing returning id`;
     report.new += res.length;

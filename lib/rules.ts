@@ -147,9 +147,11 @@ export function score(job: Job, profile: Profile, today = new Date()): { score: 
   if (rm.role) reasons.push(rm.points >= 32 ? `matches ${rm.role}` : `close to ${rm.role}`);
 
   const text = `${job.title} ${job.description}`.toLowerCase();
-  const skills = profile.skills.filter((k) => k && text.includes(k.toLowerCase()));
-  s += Math.min(15, skills.length * 3);
-  if (skills.length) reasons.push(`asks for ${skills.slice(0, 4).join(", ")}`);
+  const has = (k: string) => k && new RegExp(`(^|[^a-z0-9])${k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(text);
+  const skills = profile.skills.filter(has);
+  const familiar = profile.familiar_with.filter(has);
+  s += Math.min(15, skills.length * 3 + familiar.length);
+  if (skills.length || familiar.length) reasons.push(`asks for ${[...skills, ...familiar].slice(0, 4).join(", ")}`);
 
   if (job.remote && profile.remote_ok) {
     s += 10;

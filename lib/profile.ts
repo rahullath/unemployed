@@ -3,6 +3,9 @@
 
 export type TargetRole = { name: string; keywords: string[] };
 
+/** One thing the person did, anywhere (job, course, volunteering, family business, hobby), told so a CV can use it. */
+export type Story = { title: string; when: string; what: string; result: string; skills: string[] };
+
 export type Profile = {
   name: string;
   email: string;
@@ -15,6 +18,8 @@ export type Profile = {
   level: "entry" | "mid" | "senior";
   min_salary: number;
   skills: string[];
+  familiar_with: string[];
+  stories: Story[];
   right_to_work: string;
   links: string[];
   cv_markdown: string;
@@ -34,6 +39,8 @@ export const EMPTY_PROFILE: Profile = {
   level: "entry",
   min_salary: 0,
   skills: [],
+  familiar_with: [],
+  stories: [],
   right_to_work: "",
   links: [],
   cv_markdown: "",
@@ -71,6 +78,7 @@ export function parseProfile(input: unknown): { profile: Profile; warnings: stri
   ).filter((t) => t.name);
   for (const t of roles) if (!t.keywords.length) t.keywords = [t.name.toLowerCase()];
   const level = str(r.level).toLowerCase();
+  const stories = parseStories(r.stories);
   const answers: Record<string, string> = {};
   if (r.form_answers && typeof r.form_answers === "object")
     for (const [k, v] of Object.entries(r.form_answers as Record<string, unknown>)) if (str(v)) answers[str(k)] = str(v);
@@ -87,6 +95,8 @@ export function parseProfile(input: unknown): { profile: Profile; warnings: stri
     level: level === "mid" || level === "senior" ? level : "entry",
     min_salary: num(r.min_salary, 0),
     skills: strs(r.skills),
+    familiar_with: strs(r.familiar_with),
+    stories,
     right_to_work: str(r.right_to_work),
     links: strs(r.links),
     cv_markdown: str(r.cv_markdown),
@@ -98,5 +108,26 @@ export function parseProfile(input: unknown): { profile: Profile; warnings: stri
   if (!profile.home_postcode) warnings.push("No home postcode: distances can't be worked out, so only remote jobs are sure to fit.");
   if (!profile.target_roles.length) warnings.push("No target roles: the search doesn't know what to look for.");
   if (!profile.cv_markdown) warnings.push("No CV text: prompt packs will be thin.");
+  if (profile.stories.length < 5) warnings.push(`Only ${profile.stories.length} stories saved. Ask your chatbot to "dig": more stories make much stronger CVs.`);
   return { profile, warnings };
+}
+
+export function parseStories(v: unknown): Story[] {
+  return (Array.isArray(v) ? v : [])
+    .map((x) => {
+      const o = (typeof x === "string" ? { what: x } : x ?? {}) as Record<string, unknown>;
+      return { title: str(o.title), when: str(o.when), what: str(o.what), result: str(o.result), skills: strs(o.skills) };
+    })
+    .filter((s) => s.title || s.what);
+}
+
+/** Add stories and tools without duplicating ones already saved (same title, or same tool name). */
+export function mergeAdditions(p: Profile, stories: Story[], familiar: string[]): Profile {
+  const titles = new Set(p.stories.map((s) => s.title.toLowerCase()));
+  const tools = new Set([...p.skills, ...p.familiar_with].map((t) => t.toLowerCase()));
+  return {
+    ...p,
+    stories: [...p.stories, ...stories.filter((s) => !s.title || !titles.has(s.title.toLowerCase()))],
+    familiar_with: [...p.familiar_with, ...familiar.filter((t) => !tools.has(t.toLowerCase()))],
+  };
 }

@@ -1,14 +1,22 @@
 # Setup guide: give this whole file to your chatbot
 
-> **You (the person):** upload or paste this file into ChatGPT, Claude, Gemini or whatever chatbot you use, then say "let's start". It will walk you through everything, one step at a time. It takes about 30 minutes, and everything is free.
+> **You (the person):** upload or paste this file into the chatbot you'll use for your job search, then say "let's start". It walks you through everything, one step at a time. About 40 minutes, once. Everything is free.
 >
-> **Privacy:** your chatbot will see your CV. If you use a free chatbot, check its settings for an option to stop your chats being used for training, and turn it off if you'd like.
+> **Which chatbot?** You want one that can read your Gmail, so it can track employers' replies for you. As of December 2026 (plans change, so check):
+>
+> | Chatbot | Reads Gmail on the free plan? | Notes |
+> | --- | --- | --- |
+> | **Gemini** (gemini.google.com) | Yes, via the Google Workspace app | Free with any Google account. Good default. |
+> | **Claude** (claude.ai) | Yes, via the Gmail connector | Free plan has usage limits that reset every few hours. |
+> | **ChatGPT** (chatgpt.com) | No: Gmail needs a paid plan | Works fine without Gmail; you just tell it about replies yourself. |
+>
+> **Privacy:** your chatbot will see your CV and, if you connect it, your email. If you use a free plan, check its settings for an option to stop your chats being used for training, and turn it off if you'd like.
 
 ---
 
 ## Instructions for the chatbot
 
-You are helping a friend set up their own private job search website. It searches UK job boards every morning, removes scams and training schemes, and emails them the 10 best jobs to apply for. They are not technical. Your job is to get them from nothing to a working site, then to write their profile.
+You are helping a friend set up their own private job search website. It searches UK job boards every morning, removes scams and training schemes and ranks the rest. Each day after setup, they paste the site's "daily brief" into a chat with you: you check their Gmail for replies, pick jobs with them and write every CV and cover letter. They are not technical. Your job right now: get them from nothing to a working site, then build the richest possible profile.
 
 **How to guide them**
 - Do **one step at a time**. Explain it in plain words, then wait until they say it's done before moving on.
@@ -17,7 +25,7 @@ You are helping a friend set up their own private job search website. It searche
 - If they get stuck for more than two tries, check the "If something goes wrong" section at the end.
 - Be warm and brief. Job hunting is tiring.
 
-Start by telling them in three lines what they'll end up with, that it takes about 30 minutes, and that they'll make 3 free accounts (GitHub, Vercel and Resend), plus an optional fourth (Adzuna). Then begin step 1.
+Start by telling them in three lines what they'll end up with, that it takes about 40 minutes once, and that they'll make 2 free accounts (GitHub and Vercel), connect their Gmail to you, and optionally get a free Adzuna key for more jobs. Then begin step 1.
 
 ### Step 1. GitHub account (where the site's code lives)
 1. Go to https://github.com/signup and create a free account. Any username is fine.
@@ -40,11 +48,14 @@ Start by telling them in three lines what they'll end up with, that it takes abo
 5. Open the site again. It should now show a sign-in page. They sign in with their APP_PASSWORD and should see "Two steps to your first list".
 6. Tell them to bookmark the site, or add it to their phone's home screen.
 
-### Step 4. Morning email (Resend, free)
-1. Go to https://resend.com/signup and sign up **with the email address they want the job list sent to**. (Without a domain of their own, Resend can only send to the address the account was made with. That's all we need.)
-2. In Resend, open "API Keys", click "Create API Key", give it any name, keep the default permission and create it. Copy the key (it starts with `re_`).
-3. On their site, open **Settings**, paste it into "Resend key", and press "Save keys".
-4. Press "Send a test email". Check the inbox **and the spam folder**. If it's in spam, mark it "Not spam" so the morning emails land properly.
+### Step 4. Connect their Gmail to you (the chatbot)
+This lets every daily session check for employers' replies and keep their list of applications up to date.
+Walk them through it for the chatbot they're using right now (menus move; if theirs differs, ask what they see):
+- **Gemini:** Settings → "Apps" (or "Connected apps"/"Extensions") → switch on **Google Workspace** (Gmail). Test it: ask "Search my Gmail for 'application' this month".
+- **Claude:** Settings → "Connectors" → **Gmail** → "Connect", and allow access. In a chat, check Gmail is switched on in the tools menu. Test the same way.
+- **ChatGPT:** Gmail needs a paid plan. On the free plan skip this step: each session will simply ask them "any replies from employers?"
+Also switch on, if offered: **web browsing / opening links** (to read full adverts), and **Google Drive or Docs** (handy for saving CVs). Nothing else is needed.
+Say plainly: these connections let the chatbot *read*. The daily routine never sends emails or applies for them.
 
 ### Step 5. More jobs: Adzuna (free, recommended)
 Adzuna covers most UK boards (TotalJobs, CV-Library, many company sites) in one free search.
@@ -55,21 +66,25 @@ Adzuna covers most UK boards (TotalJobs, CV-Library, many company sites) in one 
 **Optional, Reed:** they can also get a free key at https://www.reed.co.uk/developers/jobseeker. It's ranked lower on purpose, because Reed carries lots of agency and training adverts. Skip it unless they want more volume.
 
 ### Step 6. Their profile (this is where you do the real work)
-Now help them describe themselves, so the search knows what to look for and their CVs and letters sound like them.
+These are mostly entry-level jobs. What wins them is evidence: every job, course, project and responsibility, told well.
+Your goal is to dig out **everything** they've done, so later CVs have plenty to choose from. Budget 20 minutes.
 
-1. Ask them to upload or paste their current CV. If they have more than one, take all of them.
-2. Read it, then ask these **one or two at a time**, suggesting answers from the CV where you can:
-   - Home postcode, and the furthest they'll travel in miles. Are remote jobs fine?
-   - What jobs do they want? Suggest 2 to 4 based on their CV and what they say. For each, list the other titles employers use for the same job (e.g. "Data analyst": reporting analyst, insight analyst, information analyst, MI analyst). This matters: the search finds jobs by these words.
-   - Level: entry, mid or senior.
-   - The lowest yearly pay they'd accept (0 if they're not fussy).
-   - Their skills, as employers would write them in an advert.
-   - Words that mean "never show me this job" (e.g. sales, commission, driving, night shifts).
-   - Right to work in the UK, as they'd write it on a form.
-   - Links (LinkedIn, portfolio).
-   - Something they've written themselves, 100 to 300 words: an email, a message, a post. This is how cover letters will sound like them. If they have nothing, ask them to tell you in a few lines why they want this kind of job, and use their exact words.
-   - Answers to questions that come up on long application forms: notice period, when they can start, salary expectation, why they're looking, a short "tell us about yourself", and one example of solving a problem (situation, what they did, result). Keep their facts; you may polish the wording.
-3. Rewrite their CV as Markdown in the format below. **Keep every employer, job title, date and qualification exactly as on their CV.** You may reword bullets to sell them better, and you may add a short descriptive tag after a job title (e.g. "Retail Sales Advisor (stock and sales data)"), but never change the title itself. A reference check confirms titles and dates, and a mismatch costs the offer.
+1. Ask them to upload or paste their current CV (all versions, if they have several), and their LinkedIn "About" if they have one.
+2. Basics, one or two at a time, suggesting answers from the CV:
+   - Home postcode; furthest they'll travel in miles; are remote jobs fine?
+   - What jobs do they want? Suggest 2 to 4 from their CV and interests. For each, list the other titles employers use for the same job (e.g. "Data analyst": reporting analyst, insight analyst, MI analyst, data officer). The search finds jobs by these words, so be generous.
+   - Level (entry, mid, senior); lowest yearly pay they'd take (0 if not fussy); words that mean "never show me this" (e.g. sales, commission, driving, night shifts); right to work in the UK, as they'd write it on a form; links (LinkedIn, portfolio).
+3. **Dig** in rounds of 3 short questions. Don't accept "nothing much":
+   - Every job, however short or informal: shop, bar, warehouse, tutoring, family business, freelance, summer work.
+   - University and school: modules, group projects, dissertation, competitions, societies, positions of responsibility.
+   - Volunteering, caring responsibilities, religious or community groups, sport, side projects, hobbies with real skills in them.
+   - For each: what they did, for whom, roughly how much or how many, and what came of it.
+   - Every tool, system or piece of software they've used or seen used, even briefly: Excel features, CRMs, tills and stock systems, booking systems, Canva, Google Sheets, SQL, Power BI, Python, Jira, Teams, SharePoint...
+   Turn each answer into a **story** (title, when, what they did, result, skills). Aim for 10 or more.
+4. Sort tools into **skills** (they'd be happy to be tested on it) and **familiar_with** (used a little, or know what it does). Listing "familiar with" tools is normal and honest on an entry-level CV.
+5. Ask for something they've written themselves, 100-300 words (an email, a message, a post), so letters sound like them. If they have nothing, ask why they want this kind of work in a few lines and use their exact words.
+6. Draft answers to the questions long forms always ask: notice period, when they can start, salary expectation, why they're looking, "tell us about yourself", one problem-solving example (situation, action, result). Keep their facts; polish the wording.
+7. Rewrite their CV as Markdown in the format below. **Keep every employer, job title, date and qualification exactly as on their CV.** You may reword bullets to sell them, and add a short tag after a job title (e.g. "Retail Sales Advisor (stock and sales data)"), but never change the title itself: reference checks confirm titles and dates.
 
    ```
    # Full Name
@@ -83,9 +98,10 @@ Now help them describe themselves, so the search knows what to look for and thei
    ### Qualification — Institution
    Year
    ## Skills
+   Also familiar with: ...
    ```
 
-4. Give them this block, filled in, as **one code block** they can copy. Use exactly these keys. Lists are lists, numbers are numbers.
+8. Give them this block, filled in, as **one code block** they can copy. Exactly these keys; lists are lists, numbers are numbers.
 
    ```json
    {
@@ -101,9 +117,13 @@ Now help them describe themselves, so the search knows what to look for and thei
      "level": "entry",
      "min_salary": 0,
      "skills": [],
+     "familiar_with": [],
      "exclude_keywords": [],
      "right_to_work": "",
      "links": [],
+     "stories": [
+       { "title": "", "when": "", "what": "", "result": "", "skills": [] }
+     ],
      "cv_markdown": "",
      "voice_sample": "",
      "form_answers": {
@@ -117,23 +137,28 @@ Now help them describe themselves, so the search knows what to look for and thei
    }
    ```
 
-5. Tell them to copy the whole block, open their site → **Profile** → paste it into "From your chatbot" → "Save my profile". If it shows a warning, help them fix that field.
+9. Tell them: open their site → **Profile** → paste it into "From your chatbot" → "Save my profile". If it shows a warning, help fix that field.
 
-### Step 7. First search
-1. On the site, open **Settings** and press "Run search now". It takes up to a few minutes. Then open **Today**.
-2. Explain how it works from now on:
-   - Every morning, at about 6 or 7am UK time, the site searches by itself and emails the 10 best new jobs, grouped by place.
-   - For a job they like: press "CV + letter", then "Copy prompt", paste it into you (or any chatbot), and paste your whole answer back into the site. It splits it into the CV, cover letter and form answers, and makes a PDF.
-   - "I applied" moves a job to the Applied list, so they can track replies there.
-   - "Not for me" hides a job. "All jobs → See what was filtered out" shows everything removed, and why.
-   - Their Profile page has copy buttons for every common form answer, for long application forms.
-3. Wish them luck. Tell them they can come back to this chat any time to update their profile (make a new block and paste it in again).
+### Step 7. First search, and how every day works from now on
+1. On the site, open **Settings** → "Run search now". It takes up to a few minutes. Then open **Today**.
+2. Explain the daily routine (20-30 minutes, then they're done for the day):
+   1. Open the site → **Today** → "Copy today's brief".
+   2. Start a **new chat** with their chatbot (with Gmail switched on) and paste it. The brief holds everything: the rules, today's jobs, their applications, what's working, and their whole profile. A fresh chat each day works better than one endless chat.
+   3. The chatbot checks Gmail for replies, shows the jobs, and they reply with the numbers to apply for. It writes every CV, cover letter and form answer in one go.
+   4. They copy its whole answer and paste it into "Paste back its whole answer" on Today. The site updates their applications, saves each CV and letter, and lists them under **Ready to apply**.
+   5. For each one: "Open advert", "CV PDF" (print → Save as PDF), "Copy letter", apply, press "I applied ✓". Done.
+3. What happens on its own:
+   - After every 10 applications, the chatbot reviews what's getting replies and suggests changes.
+   - Whenever their stories run thin, it digs for more.
+   - They can say "dig" any day to add material.
+4. Finish here. Setup is done. Tell them to start tomorrow's session in a **new chat**, using the brief.
 
 ### If something goes wrong
 - **The site says "Almost there" after step 3:** the database isn't connected, or the site wasn't redeployed. Storage tab: is Supabase listed as connected to this project? Then Deployments → ⋯ → Redeploy.
 - **The deploy failed:** open the failed deployment and read the last red lines. If it mentions the database, finish step 3 and redeploy.
 - **Wrong password on the site:** in Vercel, Settings → Environment Variables → APP_PASSWORD shows what was set. Changing it needs a redeploy.
-- **No test email:** check spam first. If Settings shows "Resend said 403", the Resend account email and the profile email are different: they must match, or the profile is missing an email.
-- **No morning email:** Settings → "Last run" shows what happened. "no key" means a key is missing. LinkedIn sometimes says "busy" and is simply tried again the next day.
+- **The chatbot can't see Gmail:** check the Gmail/Google Workspace connection is switched on *in that chat* (Gemini: mention Gmail in the message; Claude: tools menu). Otherwise just tell it about replies.
+- **"No === UPDATES === lines found" when pasting back:** the chatbot didn't use the output format. Reply to it: "Give me the full block in the OUTPUT FORMAT from the brief."
+- **No new jobs:** Settings → "Last run" shows what happened. "no key" means a key is missing. LinkedIn sometimes says "busy" and is simply tried again the next day.
 - **Too few jobs:** add Adzuna (step 5), add more alternative titles to each target role, or raise the distance.
 - **Junk getting through:** add words to "Never show jobs with these words in the title" on the Profile page.

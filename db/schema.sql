@@ -52,3 +52,6 @@ alter table settings enable row level security;
 alter table jobs enable row level security;
 alter table places enable row level security;
 alter table runs enable row level security;
+
+-- v2: which of the person's target roles a job matched, so results can be judged per role.
+alter table jobs add column if not exists role text;

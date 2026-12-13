@@ -1,8 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { COOKIE, isValidSession } from "@/lib/auth";
 
-// Everything is private except the sign-in page and the daily job (which checks CRON_SECRET itself).
-const PUBLIC = ["/login", "/api/login", "/api/cron"];
+// Everything is private except the sign-in page, the daily job (checks CRON_SECRET) and the brief (checks its own long token).
+const PUBLIC = ["/login", "/api/login", "/api/cron", "/brief"];
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { CopyButton, DownloadButton } from "@/components/CopyButton";
-import { sql, getSetting } from "@/lib/db";
+import { sql, getSetting, getProfile } from "@/lib/db";
 import { EMPTY_PROFILE, type Profile } from "@/lib/profile";
 import { jobPack } from "@/lib/prompts";
 import { saveJobDocs, setStatus, saveWholeAnswer } from "@/app/actions";
@@ -14,7 +14,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const id = decodeURIComponent((await params).id);
   const [job] = await sql`select * from jobs where id = ${id}`;
   if (!job) notFound();
-  const profile = await getSetting<Profile>("profile", EMPTY_PROFILE);
+  const profile = await getProfile();
   const pack = jobPack(profile, job as never);
   const slug = `${job.company}-${job.title}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60);
   return (

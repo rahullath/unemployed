@@ -23,3 +23,9 @@ export async function setSetting(key: string, value: unknown) {
   await sql`insert into settings (key, value) values (${key}, ${sql.json(value as never)})
             on conflict (key) do update set value = excluded.value, updated_at = now()`;
 }
+
+/** The saved profile, always in the current shape (older saves lack newer fields). */
+export async function getProfile() {
+  const { parseProfile, EMPTY_PROFILE } = await import("./profile.ts");
+  return parseProfile(await getSetting("profile", EMPTY_PROFILE)).profile;
+}

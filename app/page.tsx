@@ -1,22 +1,26 @@
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { JobCard, type JobRow } from "@/components/JobCard";
-import { hasDb, sql, getSetting } from "@/lib/db";
+import { hasDb, sql, getSetting, getProfile } from "@/lib/db";
 import { EMPTY_PROFILE, type Profile } from "@/lib/profile";
 import { groupByPlace } from "@/lib/email";
+import { Session } from "@/components/Session";
+import { ReadyCard } from "@/components/ReadyCard";
+import { briefToken, loadBrief, todaysJobs } from "@/lib/briefdata";
 
 export const dynamic = "force-dynamic";
 
 export default async function Today() {
   if (!hasDb) return <NoDb />;
-  const profile = await getSetting<Profile>("profile", EMPTY_PROFILE);
-  const today = (await sql`
-    select * from jobs where excluded is null and status in ('new','saved')
-      and (closes is null or closes >= current_date)
-      and (emailed_on = (select max(emailed_on) from jobs) or emailed_on is null)
-    order by (emailed_on is not null) desc, score desc limit 10`) as unknown as JobRow[];
+  const profile = await getProfile();
+  const today = (await todaysJobs()) as unknown as JobRow[];
   const groups = groupByPlace(today as never) as unknown as [string, JobRow[]][];
   const setupDone = profile.target_roles.length > 0;
+  const ready = await sql`select id, title, company, location, url, letter_md from jobs
+                          where status = 'saved' and cv_md <> '' order by updated_at desc`;
+  const brief = setupDone ? await loadBrief() : "";
+  const host = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
+  const link = setupDone ? `${host}/brief/${await briefToken()}` : "";
   return (
     <>
       <Nav />
@@ -29,14 +33,24 @@ export default async function Today() {
             <p className="font-medium">Two steps to your first list</p>
             <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted">
               <li><Link className="text-accent underline" href="/profile">Add your profile</Link> (paste what your chatbot gave you).</li>
-              <li><Link className="text-accent underline" href="/settings">Add your email key and run the first search</Link>.</li>
+              <li><Link className="text-accent underline" href="/settings">Run the first search</Link>.</li>
             </ol>
           </div>
-        ) : today.length === 0 ? (
-          <p className="mt-4 text-muted">Nothing new yet. The search runs every morning; you can also <Link className="text-accent underline" href="/settings">run it now</Link>.</p>
         ) : (
           <>
-            <p className="mt-1 text-muted">Your {today.length} best jobs, grouped by place. Scams and training schemes are already gone.</p>
+            <Session brief={brief} link={link} />
+            {ready.length > 0 && (
+              <section className="mt-8">
+                <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-accent">Ready to apply ({ready.length})</h2>
+                <div className="space-y-3">{ready.map((j) => <ReadyCard key={j.id} job={j as never} />)}</div>
+              </section>
+            )}
+            <h2 className="mt-10 text-lg font-semibold">Today's jobs</h2>
+            {today.length === 0 ? (
+              <p className="mt-1 text-muted">Nothing new yet. The search runs every morning; you can also <Link className="text-accent underline" href="/settings">run it now</Link>.</p>
+            ) : (
+              <p className="mt-1 text-muted">Your {today.length} best, grouped by place. Scams and training schemes are already gone.</p>
+            )}
             {groups.map(([place, jobs]) => (
               <section key={place} className="mt-6">
                 <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-accent">{place}</h2>

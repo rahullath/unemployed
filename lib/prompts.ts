@@ -5,6 +5,7 @@ import type { Profile } from "./profile.ts";
 export type PackJob = { title: string; company: string; location: string; salary_text: string; url: string; description: string };
 
 const RULES = `HOW TO SELL THEM (follow exactly)
+- Mostly entry-level jobs: use everything (part-time work, uni projects, volunteering, family business, hobbies).
 - Sell hard. Rewrite every bullet in the advert's own words. Lead with the experience that matches; cut what doesn't.
 - Claim skills at the level the person states in their profile. Transferable experience counts: say what it shows.
 - You MAY add a short descriptive tag after a job title to show the relevant part of it, e.g.
@@ -34,8 +35,12 @@ function who(p: Profile) {
 Name: ${p.name}
 Contact: ${[p.phone, p.email, ...p.links].filter(Boolean).join(" · ")}
 Home: ${p.home_postcode}${p.right_to_work ? `\nRight to work: ${p.right_to_work}` : ""}
-Skills they claim: ${p.skills.join(", ") || "(see CV)"}
+Skills (confident): ${p.skills.join(", ") || "(see CV)"}
+Familiar with (list under "Also familiar with", never as expert): ${p.familiar_with.join(", ") || "(none)"}
 Roles they want: ${p.target_roles.map((r) => r.name).join(", ")}
+
+THEIR STORIES (everything they've done; use the ones that fit this job)
+${p.stories.map((s) => `- ${s.title}${s.when ? ` (${s.when})` : ""}: ${s.what}${s.result ? ` Result: ${s.result}` : ""}`).join("\n") || "(none yet)"}
 
 THEIR CURRENT CV
 ${p.cv_markdown || "(not added yet: ask them to paste it)"}`;

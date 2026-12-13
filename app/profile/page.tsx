@@ -1,7 +1,7 @@
 import { Nav } from "@/components/Nav";
 import { CopyButton } from "@/components/CopyButton";
 import { ImportProfile } from "@/components/ImportProfile";
-import { getSetting } from "@/lib/db";
+import { getSetting, getProfile } from "@/lib/db";
 import { EMPTY_PROFILE, type Profile } from "@/lib/profile";
 import { categoryPack } from "@/lib/prompts";
 import { saveProfileFields } from "@/app/actions";
@@ -9,7 +9,7 @@ import { saveProfileFields } from "@/app/actions";
 export const dynamic = "force-dynamic";
 
 export default async function ProfilePage() {
-  const p = await getSetting<Profile>("profile", EMPTY_PROFILE);
+  const p = await getProfile();
   const roles = p.target_roles.map((r) => `${r.name}${r.keywords.length ? ": " + r.keywords.join(", ") : ""}`).join("\n");
   const kit: [string, string][] = [
     ["Full name", p.name], ["Email", p.email], ["Phone", p.phone], ["Postcode", p.home_postcode],
@@ -28,6 +28,18 @@ export default async function ProfilePage() {
             Your setup guide ends with your chatbot writing a block of text about you. Paste all of it here. You can do this again any time; it replaces what's saved.
           </p>
           <ImportProfile />
+        </section>
+
+        <section className="card p-5">
+          <h2 className="font-semibold">Your stories ({p.stories.length})</h2>
+          <p className="mt-1 text-sm text-muted">
+            Everything you've done that a CV can use. More stories, better CVs. To add more, start a session and tell your chatbot "dig".
+          </p>
+          {p.stories.length > 0 && (
+            <ul className="mt-3 space-y-1 text-sm">
+              {p.stories.map((st, i) => <li key={i}><span className="font-medium">{st.title || "Untitled"}</span>{st.when && <span className="text-muted"> · {st.when}</span>}</li>)}
+            </ul>
+          )}
         </section>
 
         {kit.length > 0 && (
@@ -81,7 +93,8 @@ export default async function ProfilePage() {
           </div>
           <T name="target_roles" label="Jobs you want, one per line (name: other words for it)" v={roles} rows={4}
              ph={"Data analyst: reporting analyst, insight analyst\nData quality officer: information officer"} />
-          <T name="skills" label="Skills, comma separated" v={p.skills.join(", ")} rows={2} />
+          <T name="skills" label="Skills you're confident in, comma separated" v={p.skills.join(", ")} rows={2} />
+          <T name="familiar_with" label="Tools you've used a little or know about (listed as 'Also familiar with')" v={p.familiar_with.join(", ")} rows={2} />
           <T name="exclude_keywords" label="Never show jobs with these words in the title" v={p.exclude_keywords.join(", ")} rows={2} />
           <T name="voice_sample" label="Something you wrote (so letters sound like you)" v={p.voice_sample} rows={4} />
           <T name="cv_markdown" label="Your CV" v={p.cv_markdown} rows={10} mono />
