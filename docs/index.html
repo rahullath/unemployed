@@ -12,9 +12,23 @@
 <meta property="og:title" content="Job hunting when AI screens your CV first">
 <meta property="og:description" content="Software reads your application before a person does. A free, open-source way to keep up without spending hours on every application.">
 <meta property="og:url" content="https://rahullath.github.io/unemployed/">
-<meta property="og:image" content="https://rahullath.github.io/unemployed/img/today.jpg">
+<meta property="og:image" content="https://rahullath.github.io/unemployed/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="unemployed: job hunting when AI screens your CV first. The job search site shown on a phone.">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Job hunting when AI screens your CV first">
+<meta name="twitter:description" content="A free, open-source job search you run yourself: fresh jobs each morning, stale and fake adverts filtered out, a tailored CV and letter for each.">
+<meta name="twitter:image" content="https://rahullath.github.io/unemployed/img/og.jpg">
+<meta name="twitter:image:alt" content="unemployed: job hunting when AI screens your CV first.">
+<meta name="author" content="Rahul Lath">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" type="text/plain" href="llms.txt" title="LLM-readable summary">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta name="theme-color" content="#fbf8f3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +39,13 @@
   "offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},
   "description":"Free, open-source, self-hosted job search: fresh jobs every morning, stale and fake adverts removed, and a tailored CV and cover letter for each job written with your own AI.",
   "url":"https://rahullath.github.io/unemployed/","license":"https://opensource.org/licenses/MIT",
-  "sameAs":["https://github.com/rahullath/unemployed"]},
+  "sameAs":["https://github.com/rahullath/unemployed"],
+  "codeRepository":"https://github.com/rahullath/unemployed","programmingLanguage":"TypeScript",
+  "image":"https://rahullath.github.io/unemployed/img/og.jpg","screenshot":"https://rahullath.github.io/unemployed/img/today.jpg",
+  "author":{"@id":"https://github.com/rahullath#person"},
+  "keywords":"AI CV screening, ATS, tailored CV, cover letter, UK job search, NHS jobs, open source, self-hosted, MCP"},
+ {"@type":"Person","@id":"https://github.com/rahullath#person","name":"Rahul Lath","url":"https://github.com/rahullath"},
+ {"@type":"WebSite","name":"unemployed","url":"https://rahullath.github.io/unemployed/","inLanguage":"en-GB","publisher":{"@id":"https://github.com/rahullath#person"}},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. GitHub, Vercel's Hobby plan, Supabase's free plan and Adzuna's API cover one person. The writing happens in whichever AI you already use, including free and open-source ones."}},
   {"@type":"Question","name":"Who can see my CV and applications?","acceptedAnswer":{"@type":"Answer","text":"Only you. Each person runs their own copy with their own database. The project's authors never see anything."}},
@@ -60,7 +80,7 @@ h3{font-size:22px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:40px 0 70px}
 .phone{border-radius:38px;border:10px solid #1d1b24;overflow:hidden;box-shadow:0 30px 60px -30px rgba(29,27,36,.45);max-width:330px;margin-left:auto}
-.phone img{display:block;width:100%}
+.phone img{display:block;width:100%;height:auto}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 section{padding:70px 0;border-top:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:30px}
@@ -112,7 +132,7 @@ code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 
       <a class="btn g" href="https://github.com/rahullath/unemployed">Code on GitHub</a>
     </div>
   </div>
-  <div class="phone"><img src="img/phone.jpg" alt="The job search site on a phone: a morning greeting, today's session and the list of jobs"></div>
+  <div class="phone"><img src="img/phone.jpg" alt="The unemployed job search app on a phone: a morning greeting, today's job session and the list of fresh jobs" width="1170" height="1992" decoding="async" fetchpriority="high"></div>
 </header>
 
 <section id="problem">
@@ -144,7 +164,7 @@ code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 
   <p class="eyebrow">A normal day</p>
   <h2>What a 20-minute session looks like</h2>
   <div class="split">
-    <div class="shot"><img src="img/today.jpg" alt="The Today page: session steps, a job ready to apply for, and today's jobs grouped by place with fit scores" loading="lazy"></div>
+    <div class="shot"><img src="img/today.jpg" alt="Screenshot of the Today page: session steps, a job ready to apply for, and today's jobs grouped by place with fit scores" loading="lazy" width="1640" height="2500" decoding="async"></div>
     <div>
       <ol class="steps" style="margin-top:0">
         <li><div><b>6am: the search runs</b><span>Fresh jobs near you, under every title employers use for the work you want.</span></div></li>
@@ -182,7 +202,7 @@ code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 
   <p class="note">Small local models run on your own machine for free, but they write weaker letters and follow the session rules less reliably than the big hosted ones. Worth it if privacy matters most to you; use a larger model if your computer can manage it.</p>
   <div class="split">
     <div><h3>Connected, you just start the session</h3><p>Paste one private address into your AI's settings. Then you say "Start my job session" and it reads your brief, writes the applications and saves them to your site. With no AI plan at all, copy and paste does everything.</p></div>
-    <div class="shot"><img src="img/connect.jpg" alt="The Connect your AI page: a private address and steps for each AI" loading="lazy"></div>
+    <div class="shot"><img src="img/connect.jpg" alt="Screenshot of the Connect your AI page: a private MCP address and steps for Claude, ChatGPT, Gemini, Mistral and open-source AI" loading="lazy" width="1640" height="1720" decoding="async"></div>
   </div>
 </section>
 
@@ -190,7 +210,7 @@ code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 
   <p class="eyebrow">When searches fail</p>
   <h2>When job sites block automated searches</h2>
   <div class="split">
-    <div class="shot"><img src="img/health.jpg" alt="Search health: NHS Jobs and Adzuna working, LinkedIn failing, with what to do about it" loading="lazy"></div>
+    <div class="shot"><img src="img/health.jpg" alt="Screenshot of Search health: NHS Jobs and Adzuna working, LinkedIn failing, with what to do about it" loading="lazy" width="1640" height="660" decoding="async"></div>
     <div><p>Job sites block automated searches now and then. Your Today page shows the health of every board, and what to do when one fails.</p><p>The <a href="#setup">job alerts page</a> lists the boards to get email alerts from, for your part of the UK and the work you want: NHS Jobs, NHS Scotland, Civil Service Jobs, councils, universities, schools, charities, LinkedIn and Indeed. Your AI reads those emails each session and adds the jobs, so you still get a list when every automated search is down.</p></div>
   </div>
 </section>
@@ -214,7 +234,7 @@ code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 
   </ol>
   <div class="split">
     <div><h3>Check that it all works</h3><p>The Setup check page tests every part of your site: database, morning search, profile, AI connection and alerts. Anything off says exactly what to click.</p></div>
-    <div class="shot"><img src="img/setup.jpg" alt="Setup check page listing each part with a green tick or what to fix" loading="lazy"></div>
+    <div class="shot"><img src="img/setup.jpg" alt="Screenshot of the Setup check page listing each part with a green tick or what to fix" loading="lazy" width="1640" height="2000" decoding="async"></div>
   </div>
 </section>
 

@@ -1,0 +1,24 @@
+# unemployed
+
+> Free, open-source, self-hosted job search for people applying to entry-level and graduate jobs, built for a job market where AI screens CVs before a person does. Each person runs their own copy (GitHub + Vercel Hobby + Supabase free plan, no coding needed). Every morning it searches job boards, drops stale (3+ weeks old), closed, fake and too-senior adverts, ranks the rest by how likely you are to get an interview, and hands a daily brief to whichever AI the person already uses (Claude, ChatGPT, Gemini, Mistral Le Chat, or open-source/local models via MCP). That AI writes a tailored CV, cover letter and form answers for each job. It never applies automatically and never changes employers, job titles, dates or qualifications.
+
+Key facts:
+- Licence: MIT. Code: https://github.com/rahullath/unemployed
+- Country support: UK today (NHS Jobs, LinkedIn, Adzuna, Reed, postcodes.io). Other countries are welcome via pull request.
+- Privacy: each deployment holds one person's data in their own database; the authors see nothing.
+- No AI calls from the server: search, filtering and ranking are rule-based. Writing happens in the user's own AI, connected over MCP (Streamable HTTP) or by copying and pasting a daily brief.
+- Before writing, the AI asks the user about skills an advert wants that their profile doesn't mention, instead of assuming they lack them.
+- Job boards that block automated search are covered by email job alerts, which the user's AI reads from Gmail.
+
+## Docs
+
+- [Landing page](https://rahullath.github.io/unemployed/): what it does, a day using it, which AI tools work (paid, free and open source), setup and FAQ
+- [README](https://raw.githubusercontent.com/rahullath/unemployed/main/README.md): overview and one-click deploy
+- [Setup guide](https://raw.githubusercontent.com/rahullath/unemployed/main/SETUP_WITH_YOUR_CHATBOT.md): step-by-step setup, written to be handed to your own AI so it can walk you through it
+- [AGENTS.md](https://raw.githubusercontent.com/rahullath/unemployed/main/AGENTS.md): code map and rules for AI coding agents fixing a user's copy (for example a job board that keeps failing)
+- [CONTRIBUTING.md](https://raw.githubusercontent.com/rahullath/unemployed/main/CONTRIBUTING.md): adding a country, job board, geocoder or scam rule
+
+## Optional
+
+- [The job board, counted](https://rahullath.github.io/unemployed/story/): the data story behind the project (1,908 listings, 1 interview)
+- [Licence](https://raw.githubusercontent.com/rahullath/unemployed/main/LICENSE): MIT
