@@ -106,7 +106,7 @@ npm run daily                   # run the morning search from your laptop
 
 ## Why this exists
 
-> A job board promises to tell you what is open and whether you fit. Over five weeks it handed one search 1,908 listings. It showed a closing date for 35 of them, an advert we could actually read for 185, and led to 1 interview.
+> A job board promises to tell you what is open and whether you fit. Over five weeks it handed one search 1,908 listings. It showed a closing date for 35 of them, an advert we could actually read for 185, and it ended in 2 interviews and 1 job.
 
 That search, counted: [unemployed.weltschmerz.app/story](https://unemployed.weltschmerz.app/story/) (source in
 `story/`). This tool is what came out of it.

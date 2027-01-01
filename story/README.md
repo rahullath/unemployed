@@ -1,6 +1,6 @@
 # The job board, counted
 
-A job board promises to tell you what is open and whether you fit. Over five weeks it handed this search 1,908 listings. It showed a closing date for 35 of them, an advert we could actually read for 185, and led to 1 interview.
+A job board promises to tell you what is open and whether you fit. Over five weeks it handed this search 1,908 listings. It showed a closing date for 35 of them, an advert we could actually read for 185, and it ended in 2 interviews and 1 job.
 
 Weltschmerz build nine. The page is `../docs/story/index.html`: plain HTML and CSS, no JavaScript, one mark per 50 listings, part marks clipped and never shrunk.
 
