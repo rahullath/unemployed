@@ -20,5 +20,5 @@ Key facts:
 
 ## Optional
 
-- [The job board, counted](https://unemployed.weltschmerz.app/story/): the data story behind the project (1,908 listings, 1 interview)
+- [The job board, counted](https://unemployed.weltschmerz.app/story/): the data story behind the project (1,908 listings counted to 27 October 2026; the search ended in 2 interviews and 1 job)
 - [Licence](https://raw.githubusercontent.com/rahullath/unemployed/main/LICENSE): MIT

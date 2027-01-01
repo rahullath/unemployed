@@ -2,7 +2,7 @@
 
 Design: the Weltschmerz design system (tokens, UnitChart rules). One mark = UNIT listings. A part mark is
 clipped, never shrunk. Run parse_tracker.py first."""
-import csv, html, math, pathlib
+import csv, json, html, math, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 UNIT = 50
@@ -77,7 +77,8 @@ footer{margin-top:64px;border-top:2px solid var(--bold);padding-top:16px}
 
 body = f"""<main><header><p class="key">Weltschmerz build nine</p>
 <h1>A job board promises to tell you what is open and whether you fit. Over five weeks it handed this search {total:,} listings.</h1>
-<p class="lede">It showed a closing date for {M['with closing date']} of them, an advert we could actually read for {F['read and vetted']}, and led to {F['interview invite']} interview.</p>
+<p class="lede">It showed a closing date for {M['with closing date']} of them, an advert we could actually read for {F['read and vetted']}, and had led to {F['interview invite']} interview when this count stopped on 27 October 2026.</p>
+<p class="lede">Since then: the search ended in 2 interviews and 1 job.</p>
 <div class="strip">
 <div><span class="fig">{total:,}</span><span class="key">listings found</span></div>
 <div><span class="fig">{M['with closing date']}</span><span class="key">with a closing date</span></div>
@@ -102,9 +103,13 @@ body = f"""<main><header><p class="key">Weltschmerz build nine</p>
 <li>One candidate, one region, five weeks. This is not a market study.</li>
 <li>A missing closing date means we could not read one, not that the board had none.</li>
 <li>Aggregates only. No company names, no links, no notes are published.</li></ul></aside>
-<footer><p class="cap"><a href="../">What came out of this: a free, open-source job search you run yourself</a>.</p><p class="cap">Code: MIT. Figures and text: CC BY 4.0. Page weight: PAGE_WEIGHT. No scripts, no external requests. Built with the <a href="https://weltschmerz.app">Weltschmerz</a> design system. Fonts fall back to system faces.</p></footer></main>"""
+<footer><p class="cap"><a href="../">What came out of this: a free, open-source job search you run yourself</a>.</p><p class="cap">Code: MIT. Figures and text: CC BY 4.0. Page weight: PAGE_WEIGHT. No running scripts, no external requests. Built with the <a href="https://weltschmerz.app">Weltschmerz</a> design system. Fonts fall back to system faces.</p></footer></main>"""
 
-page = f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The job board, counted: 1,908 listings, 1 interview</title><link rel="canonical" href="https://unemployed.weltschmerz.app/story/"><meta name="description" content="{total:,} job listings, {M["with closing date"]} closing dates, {F["read and vetted"]} adverts read, {F["interview invite"]} interview. Counted in marks."><meta property="og:type" content="article"><meta property="og:site_name" content="unemployed"><meta property="og:title" content="The job board, counted: 1,908 listings, 1 interview"><meta property="og:description" content="One graduate job hunt, counted: every listing, closing date, advert read and reply."><meta property="og:url" content="https://unemployed.weltschmerz.app/story/"><meta property="og:image" content="https://unemployed.weltschmerz.app/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="Rahul Lath"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><style>{CSS}</style></head><body>{body}</body></html>'
+LD = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": "1,908 job listings, 2 interviews, 1 job",
+    "url": "https://unemployed.weltschmerz.app/story/", "image": "https://unemployed.weltschmerz.app/img/og.jpg", "inLanguage": "en-GB",
+    "author": {"@type": "Person", "name": "Rahul Lath", "url": "https://weltschmerz.app/about.html"},
+    "license": "https://creativecommons.org/licenses/by/4.0/"})
+page = f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1,908 job listings, 2 interviews, 1 job: a UK search counted</title><link rel="canonical" href="https://unemployed.weltschmerz.app/story/"><meta name="description" content="{total:,} job listings, {M["with closing date"]} closing dates, {F["read and vetted"]} adverts read, 2 interviews and 1 job. One UK job search, counted in marks."><meta property="og:type" content="article"><meta property="og:site_name" content="unemployed"><meta property="og:title" content="1,908 job listings, 2 interviews, 1 job"><meta property="og:description" content="One graduate job hunt, counted: every listing, closing date, advert read and reply."><meta property="og:url" content="https://unemployed.weltschmerz.app/story/"><meta property="og:image" content="https://unemployed.weltschmerz.app/img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="author" content="Rahul Lath"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><script type="application/ld+json">{LD}</script><style>{CSS}</style></head><body>{body}</body></html>'
 size = len(page.encode()) + 12
 page = page.replace("PAGE_WEIGHT", f"{size/1024:.1f} KB")
 (ROOT.parent / "docs" / "story").mkdir(parents=True, exist_ok=True)
