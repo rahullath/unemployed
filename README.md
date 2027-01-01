@@ -9,7 +9,7 @@ day, then you're done.
 [![MIT licence](https://img.shields.io/badge/licence-MIT-e4572e)](LICENSE)
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frahullath%2Funemployed&project-name=job-search&repository-name=job-search&env=APP_PASSWORD,CRON_SECRET&envDescription=APP_PASSWORD%20is%20the%20password%20for%20your%20site.%20CRON_SECRET%20is%20any%20long%20random%20text.&envLink=https%3A%2F%2Fgithub.com%2Frahullath%2Funemployed%2Fblob%2Fmain%2FSETUP_WITH_YOUR_CHATBOT.md)
 
-**See how it works, with pictures: [rahullath.github.io/unemployed](https://rahullath.github.io/unemployed/)**
+**See how it works, with pictures: [unemployed.weltschmerz.app](https://unemployed.weltschmerz.app/)**
 
 <p align="center"><img src="docs/img/today.jpg" alt="The Today page: a session card, one application ready to send, and today's best jobs grouped by place with fit scores" width="640"></p>
 
@@ -108,7 +108,7 @@ npm run daily                   # run the morning search from your laptop
 
 > A job board promises to tell you what is open and whether you fit. Over five weeks it handed one search 1,908 listings. It showed a closing date for 35 of them, an advert we could actually read for 185, and led to 1 interview.
 
-That search, counted: [rahullath.github.io/unemployed/story](https://rahullath.github.io/unemployed/story/) (source in
+That search, counted: [unemployed.weltschmerz.app/story](https://unemployed.weltschmerz.app/story/) (source in
 `story/`). This tool is what came out of it.
 
 ## Licence

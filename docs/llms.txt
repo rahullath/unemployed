@@ -12,7 +12,7 @@ Key facts:
 
 ## Docs
 
-- [Landing page](https://rahullath.github.io/unemployed/): what it does, a day using it, which AI tools work (paid, free and open source), setup and FAQ
+- [Landing page](https://unemployed.weltschmerz.app/): what it does, a day using it, which AI tools work (paid, free and open source), setup and FAQ
 - [README](https://raw.githubusercontent.com/rahullath/unemployed/main/README.md): overview and one-click deploy
 - [Setup guide](https://raw.githubusercontent.com/rahullath/unemployed/main/SETUP_WITH_YOUR_CHATBOT.md): step-by-step setup, written to be handed to your own AI so it can walk you through it
 - [AGENTS.md](https://raw.githubusercontent.com/rahullath/unemployed/main/AGENTS.md): code map and rules for AI coding agents fixing a user's copy (for example a job board that keeps failing)
@@ -20,5 +20,5 @@ Key facts:
 
 ## Optional
 
-- [The job board, counted](https://rahullath.github.io/unemployed/story/): the data story behind the project (1,908 listings, 1 interview)
+- [The job board, counted](https://unemployed.weltschmerz.app/story/): the data story behind the project (1,908 listings, 1 interview)
 - [Licence](https://raw.githubusercontent.com/rahullath/unemployed/main/LICENSE): MIT

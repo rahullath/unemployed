@@ -1,6 +1,6 @@
 # Setup guide: give this whole file to your chatbot
 
-> **You (the person):** upload or paste this file into the AI you'll use for your job search (Claude, Gemini, ChatGPT...), then say "let's start". It walks you through everything, one step at a time. About 40 minutes, once. Everything is free. Want to see it first? The walkthrough with pictures is at https://rahullath.github.io/unemployed/
+> **You (the person):** upload or paste this file into the AI you'll use for your job search (Claude, Gemini, ChatGPT...), then say "let's start". It walks you through everything, one step at a time. About 40 minutes, once. Everything is free. Want to see it first? The walkthrough with pictures is at https://unemployed.weltschmerz.app/
 >
 > **Which AI?** Best is one that can read your Gmail (to track replies and job alerts) and connect to your site (so you never copy and paste). As of December 2026 (plans change, so check):
 >
