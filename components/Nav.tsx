@@ -29,7 +29,7 @@ export function Nav() {
     <>
       <header className="no-print sticky top-0 z-20 border-b border-line/70 bg-paper/80 backdrop-blur-md">
         <div className="relative mx-auto flex max-w-3xl items-center gap-1 px-4 py-3">
-          <Link href="/" className="mr-auto flex items-center gap-2 font-semibold tracking-tight">
+          <Link href="/" className="tap mr-auto flex items-center gap-2 font-semibold tracking-tight">
             <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-white">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d={I.applied} /></svg>
             </span>
@@ -50,7 +50,7 @@ export function Nav() {
       <nav className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden">
         <div className="mx-auto grid max-w-md grid-cols-5">
           {LINKS.map(([href, label, d]) => (
-            <Link key={href} href={href} className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] ${active(href) ? "text-accent" : "text-muted"}`}>
+            <Link key={href} href={href} className={`flex flex-col items-center gap-0.5 min-h-14 justify-center py-2 text-xs ${active(href) ? "text-accent" : "text-muted"}`}>
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
               {label}
             </Link>

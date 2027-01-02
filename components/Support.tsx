@@ -16,6 +16,7 @@ export function Support() {
   const [error, setError] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const on = (e: Event) => {
@@ -33,6 +34,14 @@ export function Support() {
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [open]);
+  // A phone's keyboard covers the bottom of the page, so the panel shrinks to what's still visible and scrolls inside.
+  useEffect(() => {
+    const v = window.visualViewport;
+    if (!open || !v) return;
+    const fit = () => panel.current?.style.setProperty("max-height", `${Math.max(220, v.height - 76 - (window.innerWidth < 640 && v.height > window.innerHeight - 100 ? 72 : 0))}px`);
+    fit(); v.addEventListener("resize", fit);
+    return () => v.removeEventListener("resize", fit);
+  }, [open]);
   const close = () => { setOpen(false); button.current?.focus(); };
 
   if (SUPPORT_URL === "off") return null;
@@ -48,15 +57,15 @@ export function Support() {
     <>
       <button ref={button} type="button" aria-expanded={open} aria-controls="support-panel"
         onClick={() => { if (state === "sent") setState("idle"); setOpen((o) => !o); }}
-        className="flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm text-ink hover:border-ink/25">
+        className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm sm:min-h-9 text-ink hover:border-ink/25">
         <svg viewBox="0 0 20 20" className="h-4 w-4 text-accent" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
           <circle cx="10" cy="10" r="8" /><path d="M10 6v4.6" /><path d="M10 13.9h.01" strokeWidth="2.2" />
         </svg>
         Help
       </button>
       {open && (
-        <div id="support-panel" role="dialog" aria-label="Get help or report a problem"
-          className="card fixed inset-x-3 top-16 z-30 max-h-[calc(100dvh-9rem)] overflow-y-auto p-5 sm:absolute sm:inset-x-auto sm:right-4 sm:w-96">
+        <div id="support-panel" ref={panel} role="dialog" aria-label="Get help or report a problem"
+          className="card fixed inset-x-3 top-[72px] z-30 max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain p-5 sm:absolute sm:inset-x-auto sm:right-4 sm:top-16 sm:w-96">
           {state === "sent" ? (
             <div role="status">
               <p className="font-semibold">Sent. Thank you.</p>
@@ -68,7 +77,7 @@ export function Support() {
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="What is it about?">
                 {KINDS.map((k) => (
                   <button key={k.id} type="button" aria-pressed={kind === k.id} onClick={() => setKind(k.id)}
-                    className={`rounded-full px-3 py-1.5 text-sm ${kind === k.id ? "bg-ink text-white" : "bg-paper text-ink ring-1 ring-line"}`}>{k.label}</button>
+                    className={`min-h-11 rounded-full px-3.5 text-sm sm:min-h-9 ${kind === k.id ? "bg-ink text-white" : "bg-paper text-ink ring-1 ring-line"}`}>{k.label}</button>
                 ))}
               </div>
               <div>

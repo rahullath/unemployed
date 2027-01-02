@@ -14,12 +14,12 @@ export default async function AllJobs({ searchParams }: { searchParams: Promise<
   return (
     <Page eyebrow="Jobs" title={filtered ? "Filtered out" : "All open jobs"}
       sub={<>{filtered ? "Dropped by your filters, with the reason. If something good is here, loosen that filter on your Profile." : "Everything still open, best fit first."}{" "}
-        <a className="link" href={filtered ? "/jobs" : "/jobs?show=filtered"}>{filtered ? "Back to open jobs" : "See what was filtered out"}</a></>}>
+        <a className="link tap" href={filtered ? "/jobs" : "/jobs?show=filtered"}>{filtered ? "Back to open jobs" : "See what was filtered out"}</a></>}>
         <div className="mt-6 space-y-3">
           {filtered
             ? jobs.map((j) => (
                 <div key={j.id} className="card flex items-center justify-between gap-3 p-4 text-sm">
-                  <a href={j.url} target="_blank" rel="noreferrer" className="min-w-0 truncate hover:underline">
+                  <a href={j.url} target="_blank" rel="noreferrer" className="min-w-0 py-2 hover:underline sm:truncate">
                     {j.title} · <span className="text-muted">{j.company}</span>
                   </a>
                   <span className="chip shrink-0">{j.excluded}</span>

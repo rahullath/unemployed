@@ -45,7 +45,7 @@ export function Session({ brief, link, connected }: { brief: string; link: strin
       <div className="flex items-center justify-between gap-3 border-b border-line/70 bg-gradient-to-r from-accent-soft to-white px-5 py-3">
         <p className="text-sm font-semibold">Today's session <span className="hidden font-normal text-muted sm:inline">· 20–30 minutes</span></p>
         {connected ? <span className="rounded-full bg-mint px-2.5 py-0.5 text-xs font-medium text-mint-ink">AI connected</span>
-          : <Link href="/connect" className="whitespace-nowrap text-xs font-medium text-muted hover:text-ink">Connect your AI →</Link>}
+          : <Link href="/connect" className="tap whitespace-nowrap text-xs font-medium text-muted hover:text-ink">Connect your AI →</Link>}
       </div>
       <div className="p-5">
         {connected ? (

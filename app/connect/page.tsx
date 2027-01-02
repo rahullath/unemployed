@@ -89,7 +89,7 @@ function Option({ name, tag, tagClass, steps }: { name: string; tag: string; tag
       </summary>
       <ol className="mt-4 space-y-2 text-sm">
         {steps.map((s, i) => (
-          <li key={i} className="flex gap-3"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper text-[11px] font-semibold">{i + 1}</span><span className="break-words">{s}</span></li>
+          <li key={i} className="flex gap-3"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper text-xs font-semibold">{i + 1}</span><span className="break-words">{s}</span></li>
         ))}
       </ol>
     </details>

@@ -78,7 +78,7 @@ export function WeekCard({ week, all }: { week: Tally; all: Tally }) {
         {week.sent > 0 && week.sent !== all.sent && (
           <div className="mt-4 flex gap-1.5" role="group" aria-label="Which applications">
             {([["week", "Last 7 days"], ["all", "Everything"]] as const).map(([k, l]) => (
-              <button key={k} type="button" aria-pressed={range === k} onClick={() => setRange(k)} className={`rounded-full px-3 py-1.5 text-sm ${range === k ? "bg-ink text-white" : "bg-paper ring-1 ring-line"}`}>{l}</button>
+              <button key={k} type="button" aria-pressed={range === k} onClick={() => setRange(k)} className={`min-h-11 rounded-full px-3.5 text-sm sm:min-h-9 ${range === k ? "bg-ink text-white" : "bg-paper ring-1 ring-line"}`}>{l}</button>
             ))}
           </div>
         )}

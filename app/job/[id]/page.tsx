@@ -21,7 +21,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const pack = jobPack(profile, job as never);
   const slug = `${job.company}-${job.title}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60);
   return (
-    <Page eyebrow={<Link href="/" className="hover:text-ink">← Today</Link>} title={job.title}
+    <Page eyebrow={<Link href="/" className="tap inline-block hover:text-ink">← Today</Link>} title={job.title}
       sub={<>{job.company} · {shortPlace(job.location)}{job.salary_text && <> · {niceSalary(job.salary_text)}</>}</>}>
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
           <Fit score={job.score} /> <StatusPill status={job.status} />

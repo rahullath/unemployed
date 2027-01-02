@@ -16,7 +16,7 @@ export default async function Interview({ params }: { params: Promise<{ id: stri
   const questions = likelyQuestions(profile, job as never);
   const pack = interviewPack(profile, job as never);
   return (
-    <Page eyebrow={<Link href={`/job/${encodeURIComponent(id)}`} className="hover:text-ink">← {job.title}</Link>}
+    <Page eyebrow={<Link href={`/job/${encodeURIComponent(id)}`} className="tap inline-block hover:text-ink">← {job.title}</Link>}
       title="Get ready for the interview" sub={`${job.title} · ${job.company}`}>
       <h2 className="display mt-8 text-2xl">Practise against the clock</h2>
       <p className="mt-1 text-sm text-muted">

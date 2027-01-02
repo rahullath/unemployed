@@ -83,8 +83,8 @@ export function Practice({ questions }: { questions: Q[] }) {
                 <option value={60}>1 minute</option><option value={90}>1½ minutes</option><option value={120}>2 minutes</option><option value={180}>3 minutes</option>
               </select>
             </div>
-            <label className="flex items-center gap-2 pb-2.5 text-sm">
-              <input type="checkbox" className="h-4 w-4 accent-accent" checked={record} onChange={(e) => setRecord(e.target.checked)} />
+            <label className="flex min-h-11 items-center gap-2 text-sm">
+              <input type="checkbox" className="h-5 w-5 accent-accent" checked={record} onChange={(e) => setRecord(e.target.checked)} />
               Record me, so I can watch it back
             </label>
           </div>
@@ -122,7 +122,7 @@ export function Practice({ questions }: { questions: Q[] }) {
         <summary className="font-medium">All {questions.length} questions</summary>
         <ol className="mt-3 space-y-1">
           {questions.map((x, n) => (
-            <li key={x.q}><button type="button" onClick={() => go(n)} className={`w-full rounded-lg px-3 py-2 text-left hover:bg-paper ${n === i ? "bg-paper font-medium" : "text-muted"}`}>{x.q}</button></li>
+            <li key={x.q}><button type="button" onClick={() => go(n)} className={`min-h-11 w-full rounded-lg px-3 py-2 text-left hover:bg-paper ${n === i ? "bg-paper font-medium" : "text-muted"}`}>{x.q}</button></li>
           ))}
         </ol>
       </details>

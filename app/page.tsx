@@ -78,7 +78,7 @@ export default async function Today() {
           <section className="mt-10">
             <div className="flex items-baseline justify-between">
               <h2 className="display text-2xl">Today's jobs</h2>
-              <Link href="/jobs" className="text-sm text-muted hover:text-ink">all open jobs →</Link>
+              <Link href="/jobs" className="tap text-sm text-muted hover:text-ink">all open jobs →</Link>
             </div>
             <p className="mt-1 text-sm text-muted">
               {today.length === 0
