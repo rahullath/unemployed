@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ShareApp } from "@/components/ShareApp";
 import { Page } from "@/components/Page";
 import { StatusPill } from "@/components/JobCard";
 import { sql } from "@/lib/db";
@@ -40,6 +41,7 @@ export default async function Applied() {
           ))}
           {!jobs.length && <p className="card p-6 text-center text-muted">Nothing yet. Press "I applied" on a job and it shows up here.</p>}
         </div>
+        <div className="mt-8"><ShareApp /></div>
     </Page>
   );
 }

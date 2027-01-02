@@ -5,6 +5,7 @@ import type { Report } from "@/lib/daily";
 import { runNow, saveKeys, sendTestEmail, newBriefLink } from "@/app/actions";
 import { briefToken, siteUrl } from "@/lib/briefdata";
 import { CopyButton } from "@/components/CopyButton";
+import { ShareApp } from "@/components/ShareApp";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +34,7 @@ export default async function Settings() {
         ))}
       </div>
       <div className="mt-8 space-y-6">
+        <ShareApp />
 
         <section className="card space-y-3 p-5">
           <h2 className="font-semibold">Your brief link (read-only)</h2>

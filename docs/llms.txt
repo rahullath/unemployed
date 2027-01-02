@@ -20,6 +20,8 @@ Key facts:
 
 ## Optional
 
+- [Share](https://unemployed.weltschmerz.app/share/): send the guide to someone struggling to find a job, and practical ways to help a friend who can't find one
+- [About the project on Weltschmerz](https://weltschmerz.app/unemployed.html): the project page on the maker's lab site
 - [Comparison](https://unemployed.weltschmerz.app/compare/): how it compares with Teal, Huntr, Jobscan, auto-apply bots (LazyApply, AIApply), job board alerts, ChatGPT on its own and a spreadsheet, including its downsides
 - [The job board, counted](https://unemployed.weltschmerz.app/story/): the data story behind the project (1,908 listings counted to 27 October 2026; the search ended in 2 interviews and 1 job)
 - [Licence](https://raw.githubusercontent.com/rahullath/unemployed/main/LICENSE): MIT

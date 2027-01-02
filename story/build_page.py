@@ -103,7 +103,7 @@ body = f"""<main><header><p class="key">Weltschmerz build nine</p>
 <li>One candidate, one region, five weeks. This is not a market study.</li>
 <li>A missing closing date means we could not read one, not that the board had none.</li>
 <li>Aggregates only. No company names, no links, no notes are published.</li></ul></aside>
-<footer><p class="cap"><a href="../">What came out of this: a free, open-source job search you run yourself</a>.</p><p class="cap">Code: MIT. Figures and text: CC BY 4.0. Page weight: PAGE_WEIGHT. No running scripts, no external requests. Built with the <a href="https://weltschmerz.app">Weltschmerz</a> design system. Fonts fall back to system faces.</p></footer></main>"""
+<footer><p class="cap"><a href="../">What came out of this: a free, open-source job search you run yourself</a>.</p><p class="cap"><a href="../compare/">How it compares with other job search tools</a> · <a href="../share/">Send it to someone job hunting</a> · <a href="https://weltschmerz.app/unemployed.html">About the project</a></p><p class="cap">Code: MIT. Figures and text: CC BY 4.0. Page weight: PAGE_WEIGHT. No running scripts, no external requests. Built with the <a href="https://weltschmerz.app">Weltschmerz</a> design system. Fonts fall back to system faces.</p></footer></main>"""
 
 LD = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": "1,908 job listings, 2 interviews, 1 job",
     "url": "https://unemployed.weltschmerz.app/story/", "image": "https://unemployed.weltschmerz.app/img/og.jpg", "inLanguage": "en-GB",
