@@ -8,6 +8,8 @@ import { EMPTY_PROFILE, type Profile } from "@/lib/profile";
 import { jobPack } from "@/lib/prompts";
 import { saveJobDocs, setStatus, saveWholeAnswer } from "@/app/actions";
 import { niceSalary, shortPlace } from "@/lib/md";
+import { AdvertCheck } from "@/components/AdvertCheck";
+import { ReportJob } from "@/components/Support";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +21,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const pack = jobPack(profile, job as never);
   const slug = `${job.company}-${job.title}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60);
   return (
-    <Page eyebrow={<Link href="/" className="hover:text-ink">← Today</Link>} title={job.title}
+    <Page eyebrow={<Link href="/" className="tap inline-block hover:text-ink">← Today</Link>} title={job.title}
       sub={<>{job.company} · {shortPlace(job.location)}{job.salary_text && <> · {niceSalary(job.salary_text)}</>}</>}>
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
           <Fit score={job.score} /> <StatusPill status={job.status} />
@@ -29,7 +31,10 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         <div className="mt-5 flex flex-wrap gap-2">
           {job.url && <a href={job.url} target="_blank" rel="noreferrer" className="btn-primary">Open advert ↗</a>}
           <form action={setStatus.bind(null, id, "applied")}><button className="btn-accent">{job.status === "applied" ? "Applied ✓" : "I applied"}</button></form>
+          {["applied", "interview", "offer"].includes(job.status) && <Link href={`/job/${encodeURIComponent(id)}/interview`} className={job.status === "interview" ? "btn-primary" : "btn-ghost"}>Prepare for the interview</Link>}
+          <ReportJob title={job.title} company={job.company} url={job.url} />
         </div>
+        <AdvertCheck text={`${job.title}\n${job.description}`} />
 
         <p className="mt-10 text-sm text-muted">Your daily session writes these for you. Use this for a single job.</p>
         <section className="card mt-3 p-5">

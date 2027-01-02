@@ -11,6 +11,9 @@ in plain words. Never print, log or commit secrets (APP_PASSWORD, CRON_SECRET, d
 | `lib/sources.ts` | One function per job board (`nhs`, `linkedin`, `adzuna`, `reed`). Each takes `SearchArgs` and returns `Raw[]`. Listed in `SOURCES`. |
 | `lib/daily.ts` | The morning run: `collect` (every board × every role keyword), `judge` (distance, filters, score), `storeJobs`, `recordHealth` (consecutive failures per board). |
 | `lib/rules.ts` | Filters (`exclusion`: scams, training schemes, too senior, closed, older than 21 days, too far, low pay) and `score` (0-100 with reasons). Unit tested. |
+| `lib/redflags.ts` | "Is this job real?": warning signs in one advert's wording. Shared by the job page and the public checker. After a change, run `npm run checker` (a test fails if you forget). Never name companies in it. |
+| `lib/followup.ts` | "No reply" (worked out from dates, never stored), the follow-up message and the counts on the shareable card. |
+| `lib/interview.ts` | Likely interview questions matched to the person's stories, and the mock-interview prompt for their AI. |
 | `lib/geo.ts` | postcodes.io lookups (free, UK only), cached in the `places` table. |
 | `lib/boards.ts` | Job boards suggested for email alerts on the Alerts page. |
 | `lib/playbook.ts` | The rules the person's AI follows every session. Travels inside the daily brief. |
@@ -39,8 +42,9 @@ The Today page shows "Search health"; `settings.source_health` counts failures i
 
 - Rule-based search and ranking only: no AI calls from the server. Writing happens in the person's own AI.
 - No new paid services, and keep dependencies minimal (currently: next, react, postgres).
-- Privacy: each deployment holds one person's data. Nothing leaves their database except job-board searches and
-  postcodes.io lookups.
+- Privacy: each deployment holds one person's data. Nothing leaves their database except job-board searches,
+  postcodes.io lookups, and a message they type into the Help button and send themselves (`lib/support.ts`: only what they
+  wrote and which screen they were on). Never add anything to that message without showing it to them first.
 - Honesty rules in `lib/playbook.ts` and `lib/prompts.ts` stay: CVs may be reframed hard, but employer names, job
   titles, dates and qualifications are never changed.
 - Tests: `npm test` (node's built-in runner, `lib/*.test.ts`). Add a test with each rule change.

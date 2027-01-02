@@ -25,7 +25,7 @@ export default async function Alerts() {
           <li>• One alert per job title. Your titles:</li>
         </ul>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {roles.length ? roles.map((r) => <CopyButton key={r} text={r} label={r} className="chip bg-white text-ink hover:ring-ink/30" />)
+          {roles.length ? roles.map((r) => <CopyButton key={r} text={r} label={r} className="chip min-h-11 bg-white px-4 text-sm text-ink hover:ring-ink/30 sm:min-h-0 sm:px-2.5 sm:text-xs" />)
             : <span className="text-muted">add your target roles on the Profile page first</span>}
         </div>
         <p className="mt-4 text-muted">About 5 minutes per board. Do the first three today, the rest over the week.</p>
@@ -53,13 +53,13 @@ function Row({ b, done }: { b: Board; done: boolean }) {
     <article className={`card flex gap-4 p-4 ${done ? "opacity-60" : ""}`}>
       <form action={markAlert.bind(null, b.id, !done)}>
         <button title={done ? "Mark as not set up" : "Mark as set up"}
-          className={`mt-0.5 grid h-6 w-6 place-items-center rounded-full border-2 transition ${done ? "border-mint-ink bg-mint-ink text-white" : "border-line hover:border-accent"}`}>
+          className={`mt-0.5 tap grid h-6 w-6 place-items-center rounded-full border-2 transition ${done ? "border-mint-ink bg-mint-ink text-white" : "border-line hover:border-accent"}`}>
           {done && <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M5 12.5 10 17 19 7" /></svg>}
         </button>
       </form>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <a href={b.url} target="_blank" rel="noreferrer" className="font-semibold hover:underline">{b.name} ↗</a>
+          <a href={b.url} target="_blank" rel="noreferrer" className="tap font-semibold hover:underline">{b.name} ↗</a>
           {b.searched && <span className="chip">backup for the site's own search</span>}
         </div>
         <p className="mt-1 text-sm text-muted">{b.what}</p>

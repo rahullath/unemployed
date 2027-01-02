@@ -28,6 +28,12 @@ export async function setStatus(id: string, status: string) {
   revalidatePath("/", "layout");
 }
 
+export async function markFollowedUp(id: string) {
+  await guard();
+  await sql`update jobs set followed_up_on = current_date, updated_at = now() where id = ${id}`;
+  revalidatePath("/applied");
+}
+
 export async function saveJobDocs(id: string, form: FormData) {
   await guard();
   await sql`update jobs set cv_md = ${String(form.get("cv_md") || "")}, letter_md = ${String(form.get("letter_md") || "")},

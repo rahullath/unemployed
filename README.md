@@ -29,7 +29,12 @@ Auto-apply tools fire the same CV at every opening, and the filters bin them. Th
   with the ones ready to send at the top.
 - **No time wasted.** The AI follows strict session rules: no chit-chat, one next action per message, applications out
   the door. After every 10 applications it reviews what's getting replies and adjusts your targets.
-- **Scams filtered out.** Training providers, pay-to-start "guaranteed job" courses, gig "AI training" platforms,
+- **Is this job real?** Paste any advert into the [free checker](https://unemployed.weltschmerz.app/check/) and see the warning
+  signs, quoted. No setup, and it runs in your browser.
+- **After you apply.** Three weeks of silence shows as "no reply", with a short follow-up ready to send. Interviews get likely
+  questions matched to your own stories, and timed practice for recorded and AI interviews.
+- **Say how it's going.** A picture of your numbers to share if you want to. No employer names on it, ever.
+- **Scams and training schemes filtered out.** Training providers, pay-to-start "guaranteed job" courses, gig "AI training" platforms,
   talent pools and too-senior roles are removed, and every removal is listed with its reason.
 - **Your data stays yours.** Everyone runs their own copy on free plans. Your CV, applications and keys live in your own
   database. Nobody else, including whoever wrote this, can see them.
@@ -78,6 +83,10 @@ key) and, optionally, Reed. Distances come from your postcode via postcodes.io.
 **Not in the UK?** Adding a country takes a job board, a geocoder, a list of alert boards and local scam patterns.
 [CONTRIBUTING.md](CONTRIBUTING.md) explains each piece. Pull requests are very welcome.
 
+## Stuck, or something wrong?
+
+Press **Help** at the top of any tab in your copy, or use the [feedback page](https://unemployed.weltschmerz.app/feedback/). No account needed.
+
 ## For developers
 
 Next.js 16 (App Router) on Vercel, Postgres (Supabase), a daily Vercel cron. Three dependencies: next, react, postgres.
@@ -96,6 +105,7 @@ npm run daily                   # run the morning search from your laptop
 | Where | What |
 | --- | --- |
 | `lib/rules.ts` | Filters and score. **Spotted a scam that got through? Add it with a test and open a pull request.** |
+| `lib/redflags.ts` | The advert checker's rules. Run `npm run checker` after changing them. |
 | `lib/sources.ts` | One function per job board. |
 | `lib/boards.ts` | Boards suggested for email alerts. |
 | `lib/playbook.ts` | The session rules the AI follows (CHECK, REVIEW, DIG, APPLY) and the answer format. |

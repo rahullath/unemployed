@@ -25,6 +25,7 @@ export default async function Today() {
   const setupDone = profile.target_roles.length > 0;
   const ready = await sql`select id, title, company, location, url, letter_md from jobs
                           where status = 'saved' and cv_md <> '' order by updated_at desc`;
+  const interviews = await sql`select id, title, company from jobs where status = 'interview' order by updated_at desc`;
   const [counts] = await sql`select
       count(*) filter (where status in ('applied','interview','offer','rejected') and applied_on >= current_date - 6) as week,
       count(*) filter (where status = 'interview') as interviews,
@@ -57,6 +58,17 @@ export default async function Today() {
       ) : (
         <>
           <Session brief={brief} link={link} connected={connected} />
+          {interviews.length > 0 && (
+            <section className="mt-10">
+              <h2 className="eyebrow">Interview coming up</h2>
+              <div className="mt-3 space-y-3">{interviews.map((j) => (
+                <div key={j.id} className="card flex flex-wrap items-center justify-between gap-3 p-5">
+                  <div><p className="font-semibold">{j.title}</p><p className="text-sm text-muted">{j.company}</p></div>
+                  <Link href={`/job/${encodeURIComponent(j.id)}/interview`} className="btn-primary">Prepare</Link>
+                </div>
+              ))}</div>
+            </section>
+          )}
           {ready.length > 0 && (
             <section className="mt-10">
               <h2 className="eyebrow">Ready to apply · {ready.length}</h2>
@@ -66,7 +78,7 @@ export default async function Today() {
           <section className="mt-10">
             <div className="flex items-baseline justify-between">
               <h2 className="display text-2xl">Today's jobs</h2>
-              <Link href="/jobs" className="text-sm text-muted hover:text-ink">all open jobs →</Link>
+              <Link href="/jobs" className="tap text-sm text-muted hover:text-ink">all open jobs →</Link>
             </div>
             <p className="mt-1 text-sm text-muted">
               {today.length === 0

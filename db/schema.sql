@@ -55,3 +55,8 @@ alter table runs enable row level security;
 
 -- v2: which of the person's target roles a job matched, so results can be judged per role.
 alter table jobs add column if not exists role text;
+
+-- v3: when the person chased an application that got no reply.
+alter table jobs add column if not exists followed_up_on date;
+-- Older rows used a label that called training firms scams. They aren't necessarily.
+update jobs set excluded = 'training provider or scheme' where excluded = 'training provider or scam company';

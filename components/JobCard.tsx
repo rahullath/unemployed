@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { setStatus } from "@/app/actions";
 import { niceSalary, shortPlace } from "@/lib/md";
+import { ReportJob } from "@/components/Support";
 
 export type JobRow = {
   id: string; title: string; company: string; location: string; url: string; salary_text: string; source: string;
@@ -48,7 +49,7 @@ export function JobCard({ job, compact = false }: { job: JobRow; compact?: boole
     <article className="card group p-5 transition hover:-translate-y-px">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <Link href={href} className="text-[17px] font-semibold leading-snug decoration-accent/40 underline-offset-4 hover:underline">
+          <Link href={href} className="tap text-[17px] font-semibold leading-snug decoration-accent/40 underline-offset-4 hover:underline">
             {job.title}
           </Link>
           <p className="mt-1 text-sm text-muted">
@@ -72,9 +73,12 @@ export function JobCard({ job, compact = false }: { job: JobRow; compact?: boole
         {!["applied", "interview", "offer"].includes(job.status) && (
           <form action={act("applied")}><button className="btn-ghost">I applied</button></form>
         )}
-        {job.status === "new" && (
-          <form action={act("hidden")} className="ml-auto"><button className="btn-quiet" title="Hide this job">Not for me</button></form>
-        )}
+        <span className="ml-auto flex flex-wrap justify-end">
+          <ReportJob title={job.title} company={job.company} url={job.url} />
+          {job.status === "new" && (
+            <form action={act("hidden")}><button className="btn-quiet" title="Hide this job">Not for me</button></form>
+          )}
+        </span>
       </div>
     </article>
   );

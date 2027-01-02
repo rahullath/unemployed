@@ -12,7 +12,7 @@ doing the writing. A few focused, tailored applications a day, never mass-applyi
    - **Places**: `lib/geo.ts` uses postcodes.io, which is UK-only. Add a free geocoder for your country behind the same
      `locate()` function (cache results in the `places` table; respect the service's usage policy).
    - **Alert boards** in `lib/boards.ts`: free boards with real email alerts, with one line on how to set one up.
-   - **Rules**: training-scheme scams, agency names and pay formats differ by country. Extend `SCAM_COMPANIES`,
+   - **Rules**: training-scheme scams, agency names and pay formats differ by country. Extend `NOT_DIRECT_JOBS`,
      `SCAM_PHRASES`, `AGENCY` and `salaryRange` in `lib/rules.ts`, with tests.
 2. **A broken board fixed.** Boards change their pages. See AGENTS.md, "Fixing a job board".
 3. **Scam patterns.** Seen a "job" that's really a paid course or a lead-generation advert? Add the company or phrase in

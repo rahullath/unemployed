@@ -14,7 +14,7 @@ export default async function Setup() {
   const checks: Check[] = [];
   let tables = false;
   try {
-    if (hasDb) { await sql`select 1 from settings limit 1`; await sql`select role from jobs limit 1`; tables = true; }
+    if (hasDb) { await sql`select 1 from settings limit 1`; await sql`select role from jobs limit 1`; await sql`select followed_up_on from jobs limit 1`; tables = true; }
   } catch { /* shown below */ }
   checks.push({ ok: true, title: "Password", detail: "You're signed in, so APP_PASSWORD is set." });
   checks.push({ ok: hasDb && tables, title: "Database", detail: hasDb ? (tables ? "Connected, tables ready." : "Connected, but the tables are missing.") : "Not connected.",

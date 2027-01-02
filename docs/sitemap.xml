@@ -8,6 +8,8 @@
     <image:image><image:loc>https://unemployed.weltschmerz.app/img/connect.jpg</image:loc></image:image>
     <image:image><image:loc>https://unemployed.weltschmerz.app/img/setup.jpg</image:loc></image:image>
   </url>
+  <url><loc>https://unemployed.weltschmerz.app/check/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://unemployed.weltschmerz.app/feedback/</loc><lastmod>2027-01-02</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://unemployed.weltschmerz.app/compare/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://unemployed.weltschmerz.app/share/</loc><lastmod>2027-01-02</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://unemployed.weltschmerz.app/story/</loc><lastmod>2027-01-01</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>

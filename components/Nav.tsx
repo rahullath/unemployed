@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Support } from "@/components/Support";
 
 const I = {
   today: "M12 3v2m0 14v2M5 12H3m18 0h-2M6.3 6.3 4.9 4.9m14.2 14.2-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
@@ -27,8 +28,8 @@ export function Nav() {
   return (
     <>
       <header className="no-print sticky top-0 z-20 border-b border-line/70 bg-paper/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl items-center gap-1 px-4 py-3">
-          <Link href="/" className="mr-auto flex items-center gap-2 font-semibold tracking-tight">
+        <div className="relative mx-auto flex max-w-3xl items-center gap-1 px-4 py-3">
+          <Link href="/" className="tap mr-auto flex items-center gap-2 font-semibold tracking-tight">
             <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-white">
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d={I.applied} /></svg>
             </span>
@@ -42,13 +43,14 @@ export function Nav() {
               </Link>
             ))}
           </nav>
+          <span className="ml-1"><Support /></span>
         </div>
       </header>
       {/* Phones: thumb-reach tabs, like an app once it's on the home screen. */}
       <nav className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md sm:hidden">
         <div className="mx-auto grid max-w-md grid-cols-5">
           {LINKS.map(([href, label, d]) => (
-            <Link key={href} href={href} className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] ${active(href) ? "text-accent" : "text-muted"}`}>
+            <Link key={href} href={href} className={`flex flex-col items-center gap-0.5 min-h-14 justify-center py-2 text-xs ${active(href) ? "text-accent" : "text-muted"}`}>
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
               {label}
             </Link>

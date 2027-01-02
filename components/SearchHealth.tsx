@@ -19,7 +19,7 @@ export async function SearchHealth() {
     <section className="mt-8">
       <div className="flex items-baseline justify-between">
         <h2 className="eyebrow">Search health</h2>
-        <Link href="/settings#search" className="text-xs text-muted hover:text-ink">{run ? `ran ${ago(run.started)}` : "not run yet"} · details</Link>
+        <Link href="/settings#search" className="tap text-xs text-muted hover:text-ink">{run ? `ran ${ago(run.started)}` : "not run yet"} · details</Link>
       </div>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {run && Object.entries(run.per_source).map(([k, v]) => {
@@ -32,7 +32,7 @@ export async function SearchHealth() {
             </span>
           );
         })}
-        <Link href="/alerts" className="chip bg-white hover:text-ink">
+        <Link href="/alerts" className="tap chip bg-white hover:text-ink">
           <span className={`h-1.5 w-1.5 rounded-full ${alerts.length ? "bg-mint-ink" : "bg-line"}`} />
           job alerts · {alerts.length ? `${alerts.length} set up` : "none yet"}
         </Link>

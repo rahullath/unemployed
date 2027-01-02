@@ -51,6 +51,17 @@ body {
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 
+/* Phones: 16px boxes (iPhones zoom the page into anything smaller) and targets a thumb can hit. "tap" grows what a small
+   link answers to without moving anything around it. */
+@utility tap { @apply relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-['']; }
+@media (max-width: 639px) {
+  input.field, textarea.field, select.field { font-size: 16px; }
+  .btn-primary, .btn-accent, .btn-ghost { min-height: 44px; }
+  .btn-quiet { min-height: 44px; }
+  details > summary { padding-block: 12px; margin-block: -12px; }
+  .eyebrow { font-size: 12px; }
+}
+
 @media print {
   .no-print { display: none !important; }
   body { background: white; }

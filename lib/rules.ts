@@ -1,5 +1,5 @@
 // Which jobs are worth someone's morning. Plain rules, no AI: the same answer every day, and anyone can read why.
-// Spotted a new scam? Add it to SCAM_COMPANIES or SCAM_PHRASES and open a pull request.
+// Spotted a new scam? Add the wording to SCAM_PHRASES and open a pull request.
 import type { Profile } from "./profile.ts";
 
 export type Job = {
@@ -17,8 +17,9 @@ export type Job = {
   distance_miles: number | null; // null when the place couldn't be found
 };
 
-// Training providers, pay-to-start schemes, lead generation and gig "AI training" platforms posing as jobs.
-export const SCAM_COMPANIES = new RegExp(
+// Training providers, recruit-and-train schemes, gig platforms and similar. Being here does NOT mean a firm is dishonest:
+// these are left out because they aren't direct jobs with an employer. Scam wording is SCAM_PHRASES, below.
+export const NOT_DIRECT_JOBS = new RegExp(
   [
     "itol", "it ?online ?learning", "career ?switch", "learning people", "prograd", "sparta global", "\\bfdm\\b",
     "digital futures", "solestone", "research tribe", "apex focus", "ad warrior", "newto", "alignerr", "outlier",
@@ -111,7 +112,7 @@ export function roleMatch(title: string, profile: Profile): { points: number; ro
 /** Why a job should never reach the person, or null if it may. */
 export function exclusion(job: Job, profile: Profile, today = new Date()): string | null {
   const blob = `${job.title}\n${job.company}\n${job.description}`;
-  if (SCAM_COMPANIES.test(job.company) || SCAM_COMPANIES.test(job.title)) return "training provider or scam company";
+  if (NOT_DIRECT_JOBS.test(job.company) || NOT_DIRECT_JOBS.test(job.title)) return "training provider or scheme";
   for (const p of SCAM_PHRASES) {
     const m = blob.match(p);
     if (m) return `scam wording: "${m[0].slice(0, 40)}"`;

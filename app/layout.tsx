@@ -12,12 +12,12 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Jobs", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#fbf8f3", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#fbf8f3", width: "device-width", initialScale: 1, viewportFit: "cover", interactiveWidget: "resizes-content" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={`${body.variable} ${head.variable}`}>
-      <body className="min-h-screen pb-24 sm:pb-0">{children}</body>
+      <body className="min-h-screen px-[env(safe-area-inset-left)] pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-0">{children}</body>
     </html>
   );
 }

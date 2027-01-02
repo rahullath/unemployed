@@ -171,6 +171,7 @@ The site searches a few boards itself, but job sites block bots now and then, an
 4. Finish here. Setup is done. Tell them to start tomorrow's session in a **new chat**, using the brief.
 
 ### If something goes wrong
+- **Still stuck after trying the fixes below:** the **Help** button at the top of every tab, or https://unemployed.weltschmerz.app/feedback/?about=setup before the site is up. It reaches the person who makes this. Say which step you're on.
 - **Not sure what's wrong:** open **More → Check my setup** on the site. Every problem there says what to click.
 - **A job board keeps failing** (shown under "Search health" on Today): normal from time to time. Job alerts cover it. If they use a coding agent or connected GitHub, ask it: "Read AGENTS.md in my job-search repo and fix the failing board."
 - **The connector won't connect:** check the address was copied whole (it ends in a long code), and that the site's Setup check shows "Site address" in green.
