@@ -10,7 +10,8 @@
     "start": "next start",
     "test": "node --test --experimental-strip-types lib/*.test.ts",
     "daily": "node --experimental-strip-types scripts/daily-local.ts",
-    "demo": "node --experimental-strip-types scripts/demo-seed.ts"
+    "demo": "node --experimental-strip-types scripts/demo-seed.ts",
+    "checker": "node scripts/build-checker.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

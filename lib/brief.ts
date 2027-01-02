@@ -3,6 +3,7 @@
 import { PLAYBOOK } from "./playbook.ts";
 import type { Profile } from "./profile.ts";
 import { niceSalary, shortPlace } from "./md.ts";
+import { daysQuiet, noReply } from "./followup.ts";
 
 export type BriefJob = {
   id: string; title: string; company: string; location: string; url: string; salary_text: string; source: string;
@@ -55,7 +56,7 @@ export function buildBrief(a: { profile: Profile; today: BriefJob[]; more: Brief
     ? p.stories.map((s, i) => `${i + 1}. ${s.title}${s.when ? ` (${s.when})` : ""}: ${s.what}${s.result ? ` Result: ${s.result}` : ""}${s.skills.length ? ` [${s.skills.join(", ")}]` : ""}`).join("\n")
     : "(none yet: do DIG)";
   const tracker = a.tracker.length
-    ? a.tracker.map((j) => `- [${j.id}] ${ymd(j.applied_on) || "no date"} · ${j.status} · ${j.title} · ${j.company}`).join("\n")
+    ? a.tracker.map((j) => `- [${j.id}] ${ymd(j.applied_on) || "no date"} · ${j.status}${noReply(j, now) ? ` (no reply, ${daysQuiet(j, now)} days)` : ""} · ${j.title} · ${j.company}`).join("\n")
     : "(nothing sent yet)";
   return `${PLAYBOOK}
 ==================================================================

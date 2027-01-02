@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { setStatus } from "@/app/actions";
 import { niceSalary, shortPlace } from "@/lib/md";
+import { ReportJob } from "@/components/Support";
 
 export type JobRow = {
   id: string; title: string; company: string; location: string; url: string; salary_text: string; source: string;
@@ -72,9 +73,12 @@ export function JobCard({ job, compact = false }: { job: JobRow; compact?: boole
         {!["applied", "interview", "offer"].includes(job.status) && (
           <form action={act("applied")}><button className="btn-ghost">I applied</button></form>
         )}
-        {job.status === "new" && (
-          <form action={act("hidden")} className="ml-auto"><button className="btn-quiet" title="Hide this job">Not for me</button></form>
-        )}
+        <span className="ml-auto flex">
+          <ReportJob title={job.title} company={job.company} url={job.url} />
+          {job.status === "new" && (
+            <form action={act("hidden")}><button className="btn-quiet" title="Hide this job">Not for me</button></form>
+          )}
+        </span>
       </div>
     </article>
   );

@@ -13,6 +13,7 @@ Key facts:
 ## Docs
 
 - [Landing page](https://unemployed.weltschmerz.app/): what it does, a day using it, which AI tools work (paid, free and open source), setup and FAQ
+- [Is this job real?](https://unemployed.weltschmerz.app/check/): paste a job advert and see warning signs (asking for money, paid courses posing as jobs, private chats, comment bait). Rule-based, runs in the browser, names no companies, needs no account
 - [README](https://raw.githubusercontent.com/rahullath/unemployed/main/README.md): overview and one-click deploy
 - [Setup guide](https://raw.githubusercontent.com/rahullath/unemployed/main/SETUP_WITH_YOUR_CHATBOT.md): step-by-step setup, written to be handed to your own AI so it can walk you through it
 - [AGENTS.md](https://raw.githubusercontent.com/rahullath/unemployed/main/AGENTS.md): code map and rules for AI coding agents fixing a user's copy (for example a job board that keeps failing)

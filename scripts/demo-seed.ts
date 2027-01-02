@@ -40,9 +40,10 @@ const rows = [
   job({ id: "demo:6", title: "Junior Data Analyst", company: "Copperleaf Logistics", status: "saved", score: 74,
         cv_md: "# Sam Taylor\nsam@example.com · 07700 900123 · Liverpool\n\n## Profile\nGraduate who turns messy data into clear answers...\n",
         letter_md: "Dear Hiring Manager,\n\nCopperleaf moves thousands of parcels a day...", reasons: ["matches Data analyst"] }),
-  job({ id: "demo:7", title: "Data Assistant", company: "Westgate University", status: "interview", applied_on: d(-9), score: 70 }),
+  job({ id: "demo:7", title: "Data Assistant", company: "Westgate University", status: "interview", applied_on: d(-9), score: 70, description: "You will keep student records accurate, write weekly reports in Excel and answer questions from students as part of a busy team." }),
   job({ id: "demo:8", title: "Office Coordinator", company: "Kestrel Legal", status: "applied", applied_on: d(-3), score: 55, role: "Administrator" }),
   job({ id: "demo:9", title: "Data Entry Clerk", company: "Lakeside Retail", status: "rejected", applied_on: d(-12), score: 50 }),
+  job({ id: "demo:11", title: "Information Assistant", company: "Tidewater Library Service", status: "applied", applied_on: d(-31), closes: d(-24), score: 57 }),
   job({ id: "demo:10", title: "Junior Analyst", company: "Fastrack Careers Academy", excluded: "training company, not an employer", score: 0 }),
 ];
 for (const r of rows) await sql`insert into jobs ${sql({ ...r, reasons: sql.json(r.reasons as never) } as never)}`;
@@ -55,5 +56,5 @@ await setSetting("last_run", report);
 await setSetting("source_health", { nhs: { last_ok: d(0), fails: 0, last_error: null }, linkedin: { last_ok: d(-4), fails: 3, last_error: "busy" }, adzuna: { last_ok: d(0), fails: 0, last_error: null }, reed: { last_ok: null, fails: 0, last_error: "skipped", skipped: true } });
 await setSetting("alerts_done", ["findajob", "nhsjobs"]);
 await setSetting("gmail_checked_until", d(-1));
-console.log("Demo data loaded: Sam Taylor, 10 jobs.");
+console.log("Demo data loaded: Sam Taylor, 11 jobs.");
 await sql.end();
